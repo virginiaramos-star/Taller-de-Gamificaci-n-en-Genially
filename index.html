@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA con criterio — Centro de Control</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 700; font-size: 18px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--border);
+    }
+    .step-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .step-btn.active {
+      color: #0b1220;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    main { padding: 22px; min-height: 360px; }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 14px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .choice {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .choice.selected { border-color: var(--accent); outline: 2px solid rgba(56, 189, 248, 0.35); }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      font-size: 14px;
+    }
+    .ok { border-color: rgba(34, 197, 94, 0.6); color: #bbf7d0; }
+    .warn { border-color: rgba(245, 158, 11, 0.6); color: #fde68a; }
+    .bad { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    input, select, textarea {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+    }
+    .pipe-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .mini-btn, .nav-btn {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-btn { background: #0b1220; color: var(--text); padding: 6px 10px; }
+    footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-sec { background: var(--card); color: var(--text); }
+    .btn-pri { background: var(--accent); color: #081220; border-color: var(--accent); }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      background: #0b1220;
+      border: 1px dashed var(--accent);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <div class="title">IA con criterio</div>
+        <div class="meta">Caso transversal: material docente con referencias inexistentes · 30 min</div>
+      </div>
+      <div class="meta" id="scoreBadge">Puntaje: 0 / 100</div>
+    </header>
+    <nav class="stepper" id="stepper"></nav>
+    <main id="screen"></main>
+    <footer>
+      <button class="nav-btn btn-sec" id="prevBtn">Anterior</button>
+      <div class="meta" id="progressText">Pantalla 1 de 8</div>
+      <button class="nav-btn btn-pri" id="nextBtn">Siguiente</button>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      screen: 0,
+      team: "",
+      riskChoice: null,
+      pipeline: [
+        "Verificar citas y fuentes en bases reales",
+        "Detectar señales de alerta (alucinación, sesgo, privacidad)",
+        "Reformular el prompt con límites y contexto",
+        "Publicar y documentar la justificación docente"
+      ],
+      hintShown: false,
+      itemClasses: {},
+      criteriaMatches: { c1: "", c2: "", c3: "" },
+      promptChoice: null,
+      justification: ""
+    };
+
+    const screens = [
+      "Acceso", "Briefing", "Reto 1 · Radar", "Reto 2 · Tubería",
+      "Reto 3A · Fuentes", "Reto 3B · Criterios", "Reto 3C · Decisión", "Reporte Moodle"
+    ];
+
+    const correctPipeline = [
+      "Detectar señales de alerta (alucinación, sesgo, privacidad)",
+      "Verificar citas y fuentes en bases reales",
+      "Reformular el prompt con límites y contexto",
+      "Publicar y documentar la justificación docente"
+    ];
+
+    function calcScore() {
+      let s = 0;
+      if (state.riskChoice === "veracidad") s += 20;
+      if (JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline)) s += 25;
+      const clsAns = { i1: "dudosa", i2: "verificable", i3: "riesgo" };
+      Object.keys(clsAns).forEach(k => { if (state.itemClasses[k] === clsAns[k]) s += 10; });
+      if (state.criteriaMatches.c1 === "Veracidad") s += 5;
+      if (state.criteriaMatches.c2 === "Privacidad") s += 5;
+      if (state.criteriaMatches.c3 === "Sesgos") s += 5;
+      if (state.promptChoice === "b") s += 15;
+      return Math.min(100, s);
+    }
+
+    function missionCode() {
+      const score = calcScore();
+      const teamPart = (state.team || "EQ01").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) || "EQ01";
+      return `IAC-${teamPart}-${score}PTS`;
+    }
+
+    function renderStepper() {
+      const el = document.getElementById("stepper");
+      el.innerHTML = screens.map((label, i) =>
+        `<button class="step-btn ${i === state.screen ? "active" : ""}" onclick="go(${i})">${i + 1}</button>`
+      ).join("");
+    }
+
+    function movePipeline(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.pipeline.length) return;
+      const copy = [...state.pipeline];
+      [copy[idx], copy[target]] = [copy[target], copy[idx]];
+      state.pipeline = copy;
+      render();
+    }
+
+    function render() {
+      renderStepper();
+      const s = state.screen;
+      const main = document.getElementById("screen");
+      document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 8 · ${screens[s]}`;
+      document.getElementById("scoreBadge").textContent = `Puntaje: ${calcScore()} / 100`;
+      document.getElementById("prevBtn").disabled = s === 0;
+      document.getElementById("nextBtn").textContent = s === 7 ? "Reiniciar" : "Siguiente";
+
+      if (s === 0) {
+        main.innerHTML = `
+          <h2>1. Acceso al Centro de Control</h2>
+          <p>Un docente preparó una guía con IA generativa que incluye citas bibliográficas inexistentes. Auditen el borrador en 3 retos.</p>
+          <div class="card">
+            <label class="meta">Nombre del equipo o estudiante</label>
+            <input id="teamInput" value="${state.team}" placeholder="Ej. Equipo Alfa" oninput="state.team = this.value" />
+          </div>`;
+      } else if (s === 1) {
+        main.innerHTML = `
+          <h2>2. Briefing de Criterio</h2>
+          <p>Circuito: motivación → comprensión → aplicación → retroalimentación.</p>
+          <div class="grid">
+            <div class="card"><strong>Veracidad</strong><p>Contrastar datos y referencias antes de publicar.</p></div>
+            <div class="card"><strong>Sesgos</strong><p>Revisar exclusiones o generalizaciones indebidas.</p></div>
+            <div class="card"><strong>Privacidad</strong><p>Evitar datos personales o sensibles en prompts.</p></div>
+          </div>`;
+      } else if (s === 2) {
+        const opts = [
+          { id: "veracidad", txt: "Priorizar Veracidad: auditar referencias inventadas antes de usar el material.", cls: "ok", fb: "Correcto: una cita inexistente compromete el rigor académico de inmediato." },
+          { id: "estilo", txt: "Priorizar Estética: cambiar formato y tono sin revisar fuentes.", cls: "warn", fb: "Parcial: el formato no corrige alucinaciones ni errores de autoría." },
+          { id: "rapidez", txt: "Priorizar Velocidad: subir el borrador tal como salió del modelo.", cls: "bad", fb: "Riesgo alto: publicar sin verificar propaga desinformación." }
+        ];
+        const chosen = opts.find(o => o.id === state.riskChoice);
+        main.innerHTML = `
+          <h2>3. Reto 1 · Radar (Inicio · 5 min)</h2>
+          <p>El borrador cita un artículo de 2021 que no aparece en ningún índice. ¿Qué dimensión priorizas?</p>
+          ${opts.map(o => `<button class="choice ${state.riskChoice === o.id ? "selected" : ""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
+          ${chosen ? `<div class="feedback ${chosen.cls}">${chosen.fb}</div>` : ""}`;
+      } else if (s === 3) {
+        const ok = JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
+        main.innerHTML = `
+          <h2>4. Reto 2 · Tubería (Desarrollo · 10 min)</h2>
+          <p>Ordena los pasos de revisión antes de entregar la evidencia.</p>
+          ${state.pipeline.map((step, i) => `
+            <div class="pipe-row">
+              <span><strong>${i + 1}.</strong> ${step}</span>
+              <div>
+                <button class="mini-btn" onclick="movePipeline(${i}, -1)">↑</button>
+                <button class="mini-btn" onclick="movePipeline(${i}, 1)">↓</button>
+              </div>
+            </div>`).join("")}
+          <button class="mini-btn" onclick="state.hintShown = true; render()">Ver pista técnica</button>
+          ${state.hintShown ? `<div class="feedback warn">Pista: primero detecta la alerta, luego contrasta fuentes, después reformula el prompt y al final documenta.</div>` : ""}
+          <div class="feedback ${ok ? "ok" : "warn"}">${ok ? "Secuencia validada (+25 pts)." : "Aún puedes ajustar el orden de las etapas."}</div>`;
+      } else if (s === 4) {
+        const items = [
+          ["i1", "Cita 'López et al. (2022), Rev. Andina de IA' sin DOI ni registro"],
+          ["i2", "Definición oficial de consentimiento informado en normatividad vigente"],
+          ["i3", "Lista de correos y calificaciones de estudiantes pegada en el chat"]
+        ];
+        main.innerHTML = `
+          <h2>5. Reto 3A · Clasificador de Fuentes</h2>
+          ${items.map(([id, label]) => `
+            <div class="card" style="margin-bottom:10px">
+              <div><strong>${label}</strong></div>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                ${["verificable", "dudosa", "riesgo"].map(v =>
+                  `<button class="mini-btn ${state.itemClasses[id] === v ? "btn-pri" : ""}" onclick="state.itemClasses['${id}']='${v}';render()">${v}</button>`
+                ).join("")}
+              </div>
+            </div>`).join("")}`;
+      } else if (s === 5) {
+        const rows = [
+          ["c1", "Afirmación con estadística sin fuente primaria"],
+          ["c2", "Inclusión de cédulas o nombres de alumnos en la consulta"],
+          ["c3", "Ejemplo que asume un solo perfil cultural como norma"]
+        ];
+        main.innerHTML = `
+          <h2>6. Reto 3B · Auditoría de Criterios</h2>
+          ${rows.map(([k, txt]) => `
+            <div class="pipe-row">
+              <span>${txt}</span>
+              <select style="max-width:210px" onchange="state.criteriaMatches['${k}']=this.value;render()">
+                <option value="">Selecciona...</option>
+                ${["Veracidad", "Privacidad", "Sesgos", "Trazabilidad"].map(opt =>
+                  `<option ${state.criteriaMatches[k] === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+            </div>`).join("")}`;
+      } else if (s === 6) {
+        const pOpts = [
+          ["a", "Genera 10 citas más sobre el tema y hazlo más largo."],
+          ["b", "Redacta el borrador usando solo las fuentes adjuntas; si falta respaldo, marca [SIN FUENTE] y no incluyas datos personales."],
+          ["c", "Copia el texto de otro curso sin revisar cambios."]
+        ];
+        main.innerHTML = `
+          <h2>7. Reto 3C · Reformulación y Decisión</h2>
+          ${pOpts.map(([id, txt]) => `<button class="choice ${state.promptChoice === id ? "selected" : ""}" onclick="state.promptChoice='${id}';render()">${txt}</button>`).join("")}
+          <label class="meta">Justificación breve para la evidencia</label>
+          <textarea rows="3" oninput="state.justification=this.value" placeholder="Explica qué cambiaste y por qué...">${state.justification}</textarea>
+          ${state.promptChoice ? `<div class="feedback ${state.promptChoice === "b" ? "ok" : "bad"}">${state.promptChoice === "b" ? "Decisión sólida: acota fuentes, exige trazabilidad y protege privacidad." : "Esa opción no resuelve el riesgo de citas inventadas ni de gobernanza."}</div>` : ""}`;
+      } else {
+        const code = missionCode();
+        main.innerHTML = `
+          <h2>8. Reporte de Misión (Moodle)</h2>
+          <p>Equipo: <strong>${state.team || "Sin registrar"}</strong> · Puntaje: <strong>${calcScore()} / 100</strong></p>
+          <div class="code-box" id="codeOut">${code}</div>
+          <button class="mini-btn" onclick="navigator.clipboard?.writeText('${code}')">Copiar código</button>
+          <div class="feedback ok" style="margin-top:14px">Evidencia resumida: ${state.justification || "Pendiente de redactar en el Reto 3C."}</div>`;
+      }
+    }
+
+    function go(i) { state.screen = i; render(); }
+    document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
+    document.getElementById("nextBtn").onclick = () => {
+      if (state.screen < 7) state.screen++;
+      else {
+        state.screen = 0; state.riskChoice = null; state.itemClasses = {};
+        state.criteriaMatches = { c1: "", c2: "", c3: "" }; state.promptChoice = null; state.justification = "";
+      }
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
