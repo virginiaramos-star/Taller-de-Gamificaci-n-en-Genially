@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IA con criterio — Centro de retos</title>
+  <title>IA con criterio - Retos</title>
   <style>
     :root {
       --bg: #f3f7ff;
@@ -30,6 +30,7 @@
         var(--bg);
       color: var(--ink);
       padding: 18px;
+      min-height: 100vh;
     }
     .app {
       max-width: 980px;
@@ -40,6 +41,80 @@
       overflow: hidden;
       box-shadow: 0 18px 40px rgba(23, 32, 51, 0.11);
     }
+
+    /* Portada limpia: oculta todo lo demás */
+    .app.landing-mode header,
+    .app.landing-mode .stepper,
+    .app.landing-mode footer {
+      display: none;
+    }
+    .app.landing-mode main {
+      padding: 40px 28px;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #eff6ff 0%, #f5f3ff 52%, #fefce8 100%);
+    }
+    .landing-wrap {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .landing-title {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 950;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .landing-objective {
+      margin: 0;
+      max-width: 650px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--purple);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: clamp(15px, 2.2vw, 17.5px);
+      line-height: 1.5;
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+    }
+    .landing-objective strong {
+      color: var(--blue);
+    }
+    .landing-art {
+      width: min(380px, 100%);
+      height: auto;
+      filter: drop-shadow(0 14px 24px rgba(37, 99, 235, 0.16));
+    }
+    .start-btn {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 46px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .start-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.34);
+    }
+
     header {
       padding: 18px 24px;
       background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 55%, #fefce8 100%);
@@ -98,17 +173,6 @@
     h2 { margin: 0 0 8px; font-size: 25px; }
     h3 { margin: 0 0 6px; font-size: 17px; }
     p { color: var(--muted); line-height: 1.55; margin: 0 0 14px; font-size: 16px; }
-    .hero-banner {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      background: linear-gradient(120deg, #eff6ff 0%, #f5f3ff 60%, #dcfce7 100%);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-    }
-    .hero-art { width: 112px; height: 90px; flex: 0 0 auto; }
     .scene-art {
       width: 68px;
       height: 68px;
@@ -211,15 +275,16 @@
       font-weight: 800;
       font-size: 15px;
     }
-    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 8px 13px; font-size: 14px; }
+    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 8px 14px; font-size: 14px; }
     .btn-sec { background: #ffffff; color: var(--ink); border-color: var(--border); }
     .btn-pri { background: var(--blue); color: #ffffff; }
     .btn-green { background: var(--green); color: #ffffff; }
     .btn-purple { background: var(--purple); color: #ffffff; }
+    .btn-red { background: var(--red); color: #ffffff; }
     .btn-pri:disabled, .btn-green:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .score-box {
-      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 55%, #dcfce7 100%);
       border: 2px solid var(--purple);
       border-radius: 16px;
       padding: 20px;
@@ -227,11 +292,33 @@
       margin: 12px 0 16px;
     }
     .score-num { font-size: 40px; font-weight: 900; color: var(--purple); line-height: 1.15; }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .mini-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .bar-bg {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
     .download-box {
       background: #f8faff;
       border: 2px solid var(--blue);
       border-radius: 14px;
-      padding: 16px;
+      padding: 16px 18px;
       margin-top: 14px;
       display: flex;
       justify-content: space-between;
@@ -260,25 +347,20 @@
     }
     @media (max-width: 680px) {
       .stepper { grid-template-columns: repeat(3, 1fr); }
-      .hero-banner { flex-direction: column; text-align: center; }
       main { padding: 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app landing-mode" id="appRoot">
     <header>
       <div>
-        <div class="title">IA con criterio · Centro de retos</div>
+        <div class="title">IA con criterio - Retos</div>
         <div class="meta">Evaluación interactiva · 3 retos secuenciales</div>
       </div>
       <div class="header-actions">
         <span class="pill" id="scoreBadge">Puntaje: 0 / 100 (0%)</span>
         <button class="ficha-btn" onclick="toggleFicha()">Ficha de retos</button>
-        <label class="pill" style="cursor:pointer;border-color:var(--green);color:#166534;background:#dcfce7">
-          <input type="checkbox" id="docenteCheck" onchange="state.docenteUnlock=this.checked;renderStepper();updateHeaderAndNav();" style="width:auto;margin-right:5px" />
-          Docente
-        </label>
       </div>
     </header>
     <nav class="stepper" id="stepper"></nav>
@@ -291,14 +373,21 @@
   </div>
 
   <script>
+    const OBJECTIVE_TEXT =
+      "Evaluar respuestas de IA generativa, identificando errores, sesgos y riesgos de privacidad, y reformular instrucciones para un uso académico responsable.";
+
     const ART = {
-      hero: `<svg class="hero-art" viewBox="0 0 120 96" fill="none" aria-hidden="true">
-        <rect x="14" y="14" width="92" height="68" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
-        <circle cx="44" cy="48" r="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
-        <path d="M38 48l4 4 8-9" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="68" y="32" width="26" height="7" rx="3.5" fill="#2563eb"/>
-        <rect x="68" y="45" width="20" height="7" rx="3.5" fill="#eab308"/>
-        <rect x="68" y="58" width="24" height="7" rx="3.5" fill="#dc2626"/>
+      landing: `<svg class="landing-art" viewBox="0 0 420 230" fill="none" aria-hidden="true">
+        <rect x="28" y="20" width="364" height="190" rx="26" fill="#ffffff" stroke="#2563eb" stroke-width="4"/>
+        <rect x="52" y="44" width="178" height="142" rx="18" fill="#eff6ff" stroke="#7c3aed" stroke-width="3"/>
+        <circle cx="141" cy="102" r="34" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>
+        <path d="M126 102l11 11 21-24" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="92" y="148" width="98" height="14" rx="7" fill="#2563eb"/>
+        <rect x="256" y="54" width="112" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <rect x="256" y="92" width="92" height="22" rx="11" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+        <rect x="256" y="130" width="112" height="22" rx="11" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <circle cx="356" cy="176" r="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+        <path d="M351 176l3 3 6-7" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
       </svg>`,
       radar: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="24" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
@@ -340,9 +429,9 @@
     ];
 
     const state = {
+      landing: true,
       screen: 0,
       showFicha: false,
-      docenteUnlock: false,
       studentName: "",
       riskChoice: null,
       pipeline: [...INITIAL_PIPELINE],
@@ -354,7 +443,13 @@
 
     const screens = ["Inicio", "Reto 1", "Reto 2", "Reto 3A", "Reto 3B", "Resultado"];
 
-    function resetActivity() {
+    function enterApp() {
+      state.landing = false;
+      render();
+    }
+
+    function resetActivity(goToLanding = false) {
+      state.landing = goToLanding;
       state.screen = 0;
       state.showFicha = false;
       state.studentName = "";
@@ -368,7 +463,7 @@
     }
 
     function isUnlocked(idx) {
-      if (state.docenteUnlock || idx === 0) return true;
+      if (idx === 0) return true;
       if (idx === 1) return state.studentName.trim().length >= 2;
       if (idx === 2) return state.riskChoice === "veracidad";
       if (idx === 3) return state.pipelineChecked && JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
@@ -398,6 +493,10 @@
         : "Buen avance: ya completaste la misión. Revisa los retos con menor puntaje para reforzar el contraste de fuentes y la protección de datos.";
     }
 
+    function slugName(name) {
+      return (name || "Participante").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "estudiante";
+    }
+
     function triggerDownload(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
@@ -410,34 +509,166 @@
       URL.revokeObjectURL(url);
     }
 
-    function downloadReport(format) {
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function downloadExcel() {
       const b = breakdownScores();
-      const name = (state.studentName || "Participante").trim();
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "estudiante";
+      const student = (state.studentName || "Participante").trim();
       const date = new Date().toLocaleString("es-ES");
       const msg = feedbackMessage(b.total);
 
-      if (format === "csv") {
-        const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
-        const csv = [
-          ["Estudiante", "Fecha", "Reto 1 (25)", "Reto 2 (25)", "Reto 3A (25)", "Reto 3B (25)", "Puntaje", "Porcentaje", "Retroalimentacion"].map(esc).join(","),
-          [name, date, b.r1, b.r2, b.r3a, b.r3b, b.total, `${b.total}%`, msg].map(esc).join(",")
-        ].join("\n");
-        triggerDownload(`ia-con-criterio-${slug}.csv`, csv, "text/csv;charset=utf-8;");
-      } else {
-        const txt = [
-          "IA CON CRITERIO - REPORTE DE RESULTADOS",
-          `Estudiante: ${name}`,
-          `Fecha: ${date}`,
-          `Puntuación: ${b.total} / 100 (${b.total}%)`,
-          `Reto 1 (Radar): ${b.r1} / 25`,
-          `Reto 2 (Tubería): ${b.r2} / 25`,
-          `Reto 3A (Clasificador de fuentes): ${b.r3a} / 25`,
-          `Reto 3B (Asociación de criterios): ${b.r3b} / 25`,
-          `Retroalimentación: ${msg}`
-        ].join("\n");
-        triggerDownload(`ia-con-criterio-${slug}.txt`, txt, "text/plain;charset=utf-8;");
+      const xls = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Header">
+      <Font ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#2563EB" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="Title">
+      <Font ss:Bold="1" ss:Size="14" ss:Color="#7C3AED"/>
+    </Style>
+    <Style ss:ID="Bordered">
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+      </Borders>
+    </Style>
+  </Styles>
+  <Worksheet ss:Name="Resultados">
+    <Table>
+      <Row><Cell ss:StyleID="Title"><Data ss:Type="String">IA con criterio - Retos (Reporte)</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">Objetivo de aprendizaje</Data></Cell><Cell><Data ss:Type="String">${escapeXml(OBJECTIVE_TEXT)}</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">Estudiante</Data></Cell><Cell><Data ss:Type="String">${escapeXml(student)}</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">Fecha</Data></Cell><Cell><Data ss:Type="String">${escapeXml(date)}</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">Puntuación total</Data></Cell><Cell><Data ss:Type="Number">${b.total}</Data></Cell></Row>
+      <Row><Cell><Data ss:Type="String">Porcentaje</Data></Cell><Cell><Data ss:Type="String">${b.total}%</Data></Cell></Row>
+      <Row/>
+      <Row>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Reto</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Concepto</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Puntos</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Máximo</Data></Cell>
+      </Row>
+      <Row><Cell ss:StyleID="Bordered"><Data ss:Type="String">Reto 1 · Radar</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="String">Veracidad y alucinaciones</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">${b.r1}</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">25</Data></Cell></Row>
+      <Row><Cell ss:StyleID="Bordered"><Data ss:Type="String">Reto 2 · Tubería</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="String">Secuencia de auditoría</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">${b.r2}</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">25</Data></Cell></Row>
+      <Row><Cell ss:StyleID="Bordered"><Data ss:Type="String">Reto 3A · Clasificador</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="String">Fuentes y privacidad</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">${b.r3a}</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">25</Data></Cell></Row>
+      <Row><Cell ss:StyleID="Bordered"><Data ss:Type="String">Reto 3B · Criterios</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="String">Veracidad, Privacidad y Sesgos</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">${b.r3b}</Data></Cell><Cell ss:StyleID="Bordered"><Data ss:Type="Number">25</Data></Cell></Row>
+      <Row/>
+      <Row><Cell><Data ss:Type="String">Retroalimentación</Data></Cell><Cell><Data ss:Type="String">${escapeXml(msg)}</Data></Cell></Row>
+    </Table>
+  </Worksheet>
+</Workbook>`;
+      triggerDownload(`ia-con-criterio-${slugName(student)}.xls`, xls, "application/vnd.ms-excel;charset=utf-8;");
+    }
+
+    function pdfSafe(text) {
+      return String(text)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function wrapPdfText(text, maxChars) {
+      const words = pdfSafe(text).split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if ((cur + " " + w).trim().length > maxChars) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = (cur + " " + w).trim();
+        }
       }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function downloadPDF() {
+      const b = breakdownScores();
+      const student = (state.studentName || "Participante").trim();
+      const date = new Date().toLocaleString("es-ES");
+      const msgLines = wrapPdfText(feedbackMessage(b.total), 72);
+
+      const rows = [
+        ["Reto 1 - Radar (Veracidad)", b.r1, 25, "0.15 0.39 0.92"],
+        ["Reto 2 - Tuberia (Auditoria)", b.r2, 25, "0.49 0.23 0.93"],
+        ["Reto 3A - Clasificador de fuentes", b.r3a, 25, "0.92 0.70 0.03"],
+        ["Reto 3B - Asociacion de criterios", b.r3b, 25, "0.09 0.64 0.29"]
+      ];
+
+      let ops = [];
+      ops.push("0.15 0.39 0.92 rg 0 712 612 80 re f");
+      ops.push("0.49 0.23 0.93 rg 430 712 182 80 re f");
+      ops.push("BT /F2 22 Tf 1 1 1 rg 40 754 Td (IA CON CRITERIO - RETOS) Tj ET");
+      ops.push("BT /F1 11 Tf 0.92 0.96 1 rg 40 732 Td (Reporte ilustrado de evaluacion interactiva) Tj ET");
+
+      ops.push("0.95 0.97 1 rg 40 605 532 88 re f");
+      ops.push("0.49 0.23 0.93 RG 2 w 40 605 532 88 re S");
+      ops.push(`BT /F2 12 Tf 0.09 0.13 0.20 rg 56 666 Td (Estudiante: ${pdfSafe(student)}) Tj ET`);
+      ops.push(`BT /F1 10.5 Tf 0.25 0.31 0.43 rg 56 646 Td (Fecha: ${pdfSafe(date)}) Tj ET`);
+      ops.push(`BT /F2 22 Tf 0.49 0.23 0.93 rg 430 648 Td (${b.total}/100) Tj ET`);
+      ops.push(`BT /F2 11 Tf 0.09 0.64 0.29 rg 430 626 Td (${b.total}% completado) Tj ET`);
+
+      ops.push("BT /F2 13 Tf 0.09 0.13 0.20 rg 40 568 Td (Desglose por reto) Tj ET");
+      let y = 540;
+      for (const [label, pts, maxPts, rgb] of rows) {
+        ops.push("0.98 0.99 1 rg 40 " + (y - 10) + " 532 44 re f");
+        ops.push("0.84 0.88 0.97 RG 1 w 40 " + (y - 10) + " 532 44 re S");
+        ops.push(`BT /F2 11 Tf 0.09 0.13 0.20 rg 54 ${y + 12} Td (${pdfSafe(label)}) Tj ET`);
+        ops.push(`BT /F2 11 Tf 0.15 0.39 0.92 rg 490 ${y + 12} Td (${pts} / ${maxPts}) Tj ET`);
+        ops.push("0.88 0.91 0.96 rg 54 " + (y - 2) + " 380 8 re f");
+        const wBar = Math.round((pts / maxPts) * 380);
+        if (wBar > 0) ops.push(`${rgb} rg 54 ${y - 2} ${wBar} 8 re f`);
+        y -= 58;
+      }
+
+      ops.push("0.86 0.99 0.91 rg 40 230 532 95 re f");
+      ops.push("0.09 0.64 0.29 RG 2 w 40 230 532 95 re S");
+      ops.push("BT /F2 12 Tf 0.08 0.33 0.18 rg 56 300 Td (Retroalimentacion final) Tj ET");
+      let ry = 278;
+      for (const line of msgLines) {
+        ops.push(`BT /F1 11 Tf 0.08 0.33 0.18 rg 56 ${ry} Td (${line}) Tj ET`);
+        ry -= 18;
+      }
+
+      const stream = ops.join("\n");
+      const objects = [
+        "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
+        "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
+        "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj",
+        "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
+        "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj",
+        `6 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj + "\n";
+      }
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      triggerDownload(`ia-con-criterio-${slugName(student)}.pdf`, pdf, "application/pdf");
     }
 
     function updateHeaderAndNav() {
@@ -510,21 +741,31 @@
     }
 
     function render() {
+      const appRoot = document.getElementById("appRoot");
+      appRoot.classList.toggle("landing-mode", state.landing);
+
+      const main = document.getElementById("screen");
+      if (state.landing) {
+        main.innerHTML = `
+          <div class="landing-wrap">
+            <h1 class="landing-title">IA CON CRITERIO - RETOS</h1>
+            <p class="landing-objective"><strong>Objetivo de aprendizaje:</strong> ${OBJECTIVE_TEXT}</p>
+            ${ART.landing}
+            <button class="start-btn" onclick="enterApp()">INICIAR</button>
+          </div>`;
+        return;
+      }
+
       renderStepper();
       updateHeaderAndNav();
-      const main = document.getElementById("screen");
       if (state.showFicha) { renderFicha(main); return; }
 
       const s = state.screen;
       if (s === 0) {
         main.innerHTML = `
-          <div class="hero-banner">
-            ${ART.hero}
-            <div>
-              <h2>IA con criterio · Centro de retos</h2>
-              <p style="margin:0">Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Audítala en <strong>3 retos secuenciales</strong> para practicar verificación crítica.</p>
-            </div>
-          </div>
+          <h2>Registro y misión</h2>
+          <p><strong>Objetivo de aprendizaje:</strong> ${OBJECTIVE_TEXT}</p>
+          <p>Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Audítala en <strong>3 retos secuenciales</strong> para practicar verificación crítica.</p>
           <div class="grid" style="margin-bottom:14px">
             <div class="card c-blue"><h3>1. Radar</h3><p style="margin:0">Identifica qué dimensión priorizar ante una cita dudosa.</p></div>
             <div class="card c-purple"><h3>2. Tubería</h3><p style="margin:0">Ordena el flujo de verificación con pista técnica.</p></div>
@@ -643,6 +884,12 @@
       } else {
         const b = breakdownScores();
         const msg = feedbackMessage(b.total);
+        const bars = [
+          ["Reto 1 · Radar", b.r1, 25, "var(--red)"],
+          ["Reto 2 · Tubería", b.r2, 25, "var(--purple)"],
+          ["Reto 3A · Fuentes", b.r3a, 25, "var(--yellow)"],
+          ["Reto 3B · Criterios", b.r3b, 25, "var(--green)"]
+        ];
         main.innerHTML = `
           <div class="screen-head">
             <div class="scene-art">${ART.trophy}</div>
@@ -654,7 +901,15 @@
           <div class="score-box">
             <div class="meta">PUNTUACIÓN OBTENIDA</div>
             <div class="score-num">${b.total} / 100 (${b.total}%)</div>
-            <div class="meta" style="margin-top:6px">Reto 1: ${b.r1}/25 · Reto 2: ${b.r2}/25 · Reto 3A: ${b.r3a}/25 · Reto 3B: ${b.r3b}/25</div>
+            <div class="breakdown-grid">
+              ${bars.map(([lbl, pts, max, color]) => `
+                <div class="mini-card">
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
+                    <span>${lbl}</span><span>${pts}/${max}</span>
+                  </div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${(pts/max)*100}%;background:${color}"></div></div>
+                </div>`).join("")}
+            </div>
           </div>
           <div class="feedback ok">
             <span class="tag">Retroalimentación</span><br/>
@@ -663,11 +918,11 @@
           <div class="download-box">
             <div>
               <h3 style="margin:0">Descargar resultado de los retos</h3>
-              <p style="margin:0;font-size:14.5px">Guarda tu reporte con desglose de puntajes y retroalimentación.</p>
+              <p style="margin:0;font-size:14.5px">Reporte ordenado e ilustrado disponible en PDF y Excel.</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="mini-btn btn-pri" onclick="downloadReport('txt')">Descargar TXT</button>
-              <button class="mini-btn btn-green" onclick="downloadReport('csv')">Descargar CSV</button>
+              <button class="mini-btn btn-red" onclick="downloadPDF()">Descargar PDF</button>
+              <button class="mini-btn btn-green" onclick="downloadExcel()">Descargar Excel</button>
             </div>
           </div>`;
       }
@@ -679,7 +934,7 @@
     document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
     document.getElementById("nextBtn").onclick = () => {
       if (state.screen < 5 && isUnlocked(state.screen + 1)) state.screen++;
-      else if (state.screen === 5) resetActivity();
+      else if (state.screen === 5) resetActivity(false);
       render();
     };
     render();
