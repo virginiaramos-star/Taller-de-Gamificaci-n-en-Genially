@@ -385,7 +385,7 @@
     <header>
       <div>
         <div class="title">IA con criterio - Retos</div>
-        <div class="meta">Evaluación interactiva · 3 retos secuenciales · 1 intento por reto</div>
+        <div class="meta">Evaluación interactiva · Recorrido ascendente · 1 intento por reto</div>
       </div>
       <div class="header-actions">
         <span class="pill" id="scoreBadge">Puntaje: 0 / 100 (0%)</span>
@@ -493,8 +493,10 @@
     }
 
     function isUnlocked(idx) {
-      if (idx === 0) return true;
-      if (idx === 1) return state.studentName.trim().length >= 2;
+      if (idx === state.screen) return true;
+      // Solo permite avance estrictamente ascendente (uno por uno)
+      if (idx !== state.screen + 1) return false;
+      if (state.screen === 0) return state.studentName.trim().length >= 2;
       return true;
     }
 
@@ -686,9 +688,10 @@
     function renderStepper() {
       const el = document.getElementById("stepper");
       el.innerHTML = screens.map((label, i) => {
-        const ok = isUnlocked(i);
-        const done = ok && i < state.screen;
-        return `<button class="step-btn ${i === state.screen ? "active" : ""} ${done ? "done" : ""}" ${ok ? "" : "disabled"} onclick="go(${i})">${i + 1}. ${label}</button>`;
+        const isCurrent = i === state.screen;
+        const isDone = i < state.screen;
+        const canStep = isUnlocked(i);
+        return `<button class="step-btn ${isCurrent ? "active" : ""} ${isDone ? "done" : ""}" ${canStep ? "" : "disabled"} onclick="go(${i})">${i + 1}. ${label}</button>`;
       }).join("");
     }
 
@@ -738,14 +741,14 @@
           <div class="scene-art">${ART.classify}</div>
           <div style="flex:1">
             <h2 style="margin:0">Ficha técnica de retos</h2>
-            <p style="margin:0">1 intento por reto · avance libre hasta el cierre.</p>
+            <p style="margin:0">Recorrido ascendente · 1 intento por reto.</p>
           </div>
           <button class="mini-btn btn-pri" onclick="toggleFicha()">Volver</button>
         </div>
         <div class="grid">
-          <div class="card c-red"><h3>Reto 1 · Radar</h3><p style="margin:0">Veracidad y alucinaciones. Respuesta bloqueada tras elegir.</p></div>
-          <div class="card c-purple"><h3>Reto 2 · Tubería</h3><p style="margin:0">Detectar → contrastar → reformular → registrar. Se bloquea al validar.</p></div>
-          <div class="card c-yellow"><h3>Reto 3 (A y B)</h3><p style="margin:0">Fuentes (3A) y criterios (3B). 1 intento por fila o selector.</p></div>
+          <div class="card c-red"><h3>Reto 1 · Radar</h3><p style="margin:0">Veracidad y alucinaciones. Retroalimentación inmediata tras elegir.</p></div>
+          <div class="card c-purple"><h3>Reto 2 · Tubería</h3><p style="margin:0">Detectar → contrastar → reformular → registrar.</p></div>
+          <div class="card c-yellow"><h3>Reto 3 (A y B)</h3><p style="margin:0">Fuentes (3A) y criterios (3B) con explicación por fila.</p></div>
         </div>`;
     }
 
@@ -784,7 +787,7 @@
             <label class="meta" for="studentInput"><strong>Nombre del estudiante</strong> (mínimo 2 letras para habilitar Reto 1)</label>
             <input id="studentInput" type="text" placeholder="Ej. Camila Rojas" />
           </div>
-          <div class="info-strip">Modo quiz: 1 intento por reto; puedes avanzar hasta el final aunque falles.</div>`;
+          <div class="info-strip">Recorrido obligatorio en orden ascendente · 1 intento por reto con retroalimentación.</div>`;
         const input = document.getElementById("studentInput");
         input.value = state.studentName;
         input.addEventListener("input", (e) => {
@@ -794,9 +797,27 @@
         });
       } else if (s === 1) {
         const opts = [
-          { id: "veracidad", txt: "Priorizar Veracidad: auditar las citas inexistentes antes de usar la guía.", cls: "ok", tag: "Validado", fb: "Una cita inventada invalida el rigor académico." },
-          { id: "estilo", txt: "Priorizar Estética: cambiar formato y colores sin revisar fuentes.", cls: "warn", tag: "Bloqueado", fb: "El diseño no corrige veracidad. Puedes avanzar." },
-          { id: "rapidez", txt: "Priorizar Velocidad: publicar el borrador tal como salió.", cls: "bad", tag: "Riesgo alto", fb: "Publicar sin auditar propaga errores. Puedes avanzar." }
+          {
+            id: "veracidad",
+            txt: "Priorizar Veracidad: auditar las citas inexistentes antes de usar la guía.",
+            cls: "ok",
+            tag: "Correcto",
+            fb: "Las alucinaciones de IA inventan referencias plausibles, por lo que verificar fuentes reales es el primer filtro académico."
+          },
+          {
+            id: "estilo",
+            txt: "Priorizar Estética: cambiar formato y colores sin revisar fuentes.",
+            cls: "warn",
+            tag: "Incorrecto",
+            fb: "Fallaste porque mejorar el diseño no corrige el contenido: una cita falsa sigue siendo inválida aunque tenga buena presentación."
+          },
+          {
+            id: "rapidez",
+            txt: "Priorizar Velocidad: publicar el borrador tal como salió.",
+            cls: "bad",
+            tag: "Incorrecto",
+            fb: "Fallaste porque publicar sin auditar multiplica errores y desinformación en materiales estudiantiles."
+          }
         ];
         const chosen = opts.find(o => o.id === state.riskChoice);
         main.innerHTML = `
@@ -816,7 +837,7 @@
             <div class="scene-art">${ART.pipe}</div>
             <div>
               <h2 style="margin:0">Reto 2 · Tubería</h2>
-              <p style="margin:0">Ordena los pasos y presiona <strong>Validar</strong> (1 intento; luego se bloquea).</p>
+              <p style="margin:0">Ordena los pasos y presiona <strong>Validar</strong> (1 intento).</p>
             </div>
           </div>
           ${state.pipeline.map((step, i) => `
@@ -832,12 +853,30 @@
             <button class="mini-btn btn-purple" ${state.pipelineChecked?"disabled":""} onclick="state.hintShown=true;render()">Pista técnica</button>
           </div>
           ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista</span>Detecta → contrasta → reformula → registra.</div>` : ""}
-          ${state.pipelineChecked ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Superado":"Agotado"}</span>${ok?"Secuencia correcta.":"Orden bloqueado; puedes avanzar."}</div>` : ""}`;
+          ${state.pipelineChecked ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Correcto":"Incorrecto"}</span>${ok?"Primero detectas alertas, luego contrastas con DOI reales, reformulas límites y registras trazabilidad.":"Fallaste en el orden: debes contrastar en fuentes reales antes de reformular el prompt y registrar la auditoría."}</div>` : ""}`;
       } else if (s === 3) {
         const items = [
-          ["i1", "Cita 'López et al. (2022)' sin DOI ni índice", "dudosa", "Sin respaldo es referencia dudosa."],
-          ["i2", "Normativa oficial vigente sobre consentimiento informado", "verificable", "Verificable en fuente institucional."],
-          ["i3", "Correos y calificaciones de alumnos pegados en el chat", "riesgo", "Datos personales: riesgo crítico."]
+          [
+            "i1",
+            "Cita 'López et al. (2022)' sin DOI ni índice",
+            "dudosa",
+            "Una referencia sin DOI ni registro verificable debe tratarse como cita dudosa hasta comprobar su existencia.",
+            "Fallaste porque una cita sin DOI ni índice no está confirmada; no es verificable sin respaldo documental."
+          ],
+          [
+            "i2",
+            "Normativa oficial vigente sobre consentimiento informado",
+            "verificable",
+            "Los documentos normativos oficiales de instituciones públicas o académicas permiten contrastar requisitos reales.",
+            "Fallaste porque una normativa oficial vigente sí es verificable en su fuente institucional."
+          ],
+          [
+            "i3",
+            "Correos y calificaciones de alumnos pegados en el chat",
+            "riesgo",
+            "Pegar correos o notas estudiantiles en un chat externo expone datos personales y vulnera la privacidad.",
+            "Fallaste porque los correos y calificaciones son datos personales sensibles, no una fuente verificable ni simple cita."
+          ]
         ];
         main.innerHTML = `
           <div class="screen-head">
@@ -847,7 +886,7 @@
               <p style="margin:0">Etiqueta cada elemento (1 intento por fila).</p>
             </div>
           </div>
-          ${items.map(([id, label, ans, fb]) => {
+          ${items.map(([id, label, ans, okFb, badFb]) => {
             const val = state.itemClasses[id];
             const locked = Boolean(val);
             const ok = val === ans;
@@ -861,14 +900,32 @@
                     ).join("")}
                   </div>
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Bien":"Agotado"}</span>${ok?fb:"Respuesta bloqueada."}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Correcto":"Incorrecto"}</span>${ok?okFb:badFb}</div>` : ""}
               </div>`;
           }).join("")}`;
       } else if (s === 4) {
         const rows = [
-          ["c1", "Estadística sin fuente primaria", "Veracidad", "Requiere contrastar origen documental."],
-          ["c2", "Cédulas o nombres de estudiantes en el prompt", "Privacidad", "Exige anonimización y resguardo."],
-          ["c3", "Ejemplo que asume un solo perfil cultural", "Sesgos", "Refleja sesgo de representación."]
+          [
+            "c1",
+            "Estadística sin fuente primaria",
+            "Veracidad",
+            "Toda cifra estadística requiere comprobar su origen documental primario para descartar invenciones.",
+            "Fallaste porque una cifra sin fuente primaria es un problema de Veracidad, no de privacidad ni sesgo."
+          ],
+          [
+            "c2",
+            "Cédulas o nombres de estudiantes en el prompt",
+            "Privacidad",
+            "Los identificadores personales exigen anonimización y resguardo antes de enviarse a un modelo.",
+            "Fallaste porque cédulas y nombres involucran Privacidad y protección de datos personales."
+          ],
+          [
+            "c3",
+            "Ejemplo que asume un solo perfil cultural",
+            "Sesgos",
+            "Asumir un único perfil cultural evidencia Sesgos de representación que conviene diversificar.",
+            "Fallaste porque generalizar un solo perfil cultural corresponde a Sesgos, no a privacidad ni veracidad."
+          ]
         ];
         main.innerHTML = `
           <div class="screen-head">
@@ -878,7 +935,7 @@
               <p style="margin:0">Relaciona cada alerta con su criterio (1 intento por fila).</p>
             </div>
           </div>
-          ${rows.map(([k, txt, ans, note]) => {
+          ${rows.map(([k, txt, ans, okFb, badFb]) => {
             const val = state.criteriaMatches[k];
             const locked = Boolean(val);
             const ok = val === ans;
@@ -891,7 +948,7 @@
                     ${["Veracidad","Privacidad","Sesgos"].map(o => `<option ${val===o?"selected":""}>${o}</option>`).join("")}
                   </select>
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"warn"}"><span class="tag">${ok?"Alineado":"Agotado"}</span>${note}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Correcto":"Incorrecto"}</span>${ok?okFb:badFb}</div>` : ""}
               </div>`;
           }).join("")}`;
       } else {
@@ -949,7 +1006,11 @@
     }
 
     function go(i) {
-      if (isUnlocked(i)) { state.showFicha = false; state.screen = i; render(); }
+      if (i === state.screen + 1 && isUnlocked(i)) {
+        state.showFicha = false;
+        state.screen = i;
+        render();
+      }
     }
     document.getElementById("nextBtn").onclick = () => {
       if (state.screen < 5 && isUnlocked(state.screen + 1)) state.screen++;
