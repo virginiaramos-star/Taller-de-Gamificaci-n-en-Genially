@@ -97,6 +97,33 @@
     h2 { margin: 0 0 6px; font-size: 19px; }
     h3 { margin: 0 0 4px; font-size: 14px; }
     p { color: var(--muted); line-height: 1.45; margin: 0 0 10px; font-size: 13.5px; }
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(120deg, #eff6ff 0%, #f5f3ff 60%, #dcfce7 100%);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .hero-art { width: 92px; height: 74px; flex: 0 0 auto; }
+    .scene-art {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .screen-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
     .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     .card {
       background: #ffffff;
@@ -220,6 +247,7 @@
     }
     @media (max-width: 560px) {
       .stepper { grid-template-columns: repeat(3, 1fr); }
+      .hero-banner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -234,7 +262,7 @@
         <span class="pill" id="scoreBadge">Puntaje: 0 / 100</span>
         <button class="ficha-btn" onclick="toggleFicha()">Ficha de retos</button>
         <label class="pill" style="cursor:pointer;border-color:var(--green);color:#166534;background:#dcfce7">
-          <input type="checkbox" id="docenteCheck" onchange="state.docenteUnlock=this.checked;renderStepper();updateNav();" style="width:auto;margin-right:4px" />
+          <input type="checkbox" id="docenteCheck" onchange="state.docenteUnlock=this.checked;renderStepper();updateHeaderAndNav();" style="width:auto;margin-right:4px" />
           Docente
         </label>
       </div>
@@ -249,6 +277,40 @@
   </div>
 
   <script>
+    const ART = {
+      hero: `<svg class="hero-art" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+        <rect x="14" y="14" width="92" height="68" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="44" cy="48" r="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+        <path d="M38 48l4 4 8-9" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="68" y="32" width="26" height="7" rx="3.5" fill="#2563eb"/>
+        <rect x="68" y="45" width="20" height="7" rx="3.5" fill="#eab308"/>
+        <rect x="68" y="58" width="24" height="7" rx="3.5" fill="#dc2626"/>
+      </svg>`,
+      radar: `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+        <circle cx="24" cy="24" r="9" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M24 24L37 13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="37" cy="13" r="4" fill="#eab308"/>
+      </svg>`,
+      pipe: `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="6" y="12" width="12" height="10" rx="3" fill="#2563eb"/>
+        <rect x="24" y="19" width="12" height="10" rx="3" fill="#7c3aed"/>
+        <rect x="14" y="29" width="12" height="10" rx="3" fill="#16a34a"/>
+        <path d="M18 17h9v4M30 29v5h-4" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      classify: `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="8" y="10" width="14" height="12" rx="3" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+        <rect x="26" y="10" width="14" height="12" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <rect x="8" y="27" width="14" height="12" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <rect x="26" y="27" width="14" height="12" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+      </svg>`,
+      trophy: `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M15 11h18v11a9 9 0 0 1-18 0V11Z" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+        <path d="M24 31v7M16 38h16" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="24" cy="18" r="3" fill="#16a34a"/>
+      </svg>`
+    };
+
     const state = {
       screen: 0,
       showFicha: false,
@@ -264,14 +326,10 @@
       pipelineChecked: false,
       hintShown: false,
       itemClasses: {},
-      criteriaMatches: { c1: "", c2: "", c3: "" },
-      feedbackNote: ""
+      criteriaMatches: { c1: "", c2: "", c3: "" }
     };
 
-    const screens = [
-      "Inicio", "Reto 1", "Reto 2", "Reto 3A", "Reto 3B", "Resultado"
-    ];
-
+    const screens = ["Inicio", "Reto 1", "Reto 2", "Reto 3A", "Reto 3B", "Resultado"];
     const correctPipeline = [
       "Detección de alertas (alucinación, sesgo, privacidad)",
       "Contrastación en fuentes y DOI reales",
@@ -343,9 +401,10 @@
 
     function renderFicha(main) {
       main.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-          <div>
-            <h2>Ficha técnica de retos</h2>
+        <div class="screen-head">
+          <div class="scene-art">${ART.classify}</div>
+          <div style="flex:1">
+            <h2 style="margin:0">Ficha técnica de retos</h2>
             <p style="margin:0">Cómo se enlazan los conceptos de la microsecuencia y qué desbloquea cada paso.</p>
           </div>
           <button class="mini-btn btn-pri" onclick="toggleFicha()">Volver</button>
@@ -378,8 +437,13 @@
       const s = state.screen;
       if (s === 0) {
         main.innerHTML = `
-          <h2>IA con criterio · Centro de retos</h2>
-          <p>Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Tu misión es auditarla en <strong>3 retos secuenciales</strong> (motivación → comprensión → aplicación → retroalimentación).</p>
+          <div class="hero-banner">
+            ${ART.hero}
+            <div>
+              <h2>IA con criterio · Centro de retos</h2>
+              <p style="margin:0">Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Audítala en <strong>3 retos secuenciales</strong> para practicar verificación crítica.</p>
+            </div>
+          </div>
           <div class="grid" style="margin-bottom:10px">
             <div class="card c-blue"><h3>1. Radar</h3><p style="margin:0">Identifica qué dimensión priorizar ante una cita dudosa.</p></div>
             <div class="card c-purple"><h3>2. Tubería</h3><p style="margin:0">Ordena el flujo de verificación con pista técnica.</p></div>
@@ -405,15 +469,25 @@
         ];
         const chosen = opts.find(o => o.id === state.riskChoice);
         main.innerHTML = `
-          <h2>Reto 1 · Radar</h2>
-          <p>El borrador cita un artículo de 2021 sin registro real. ¿Qué dimensión priorizas?</p>
+          <div class="screen-head">
+            <div class="scene-art">${ART.radar}</div>
+            <div>
+              <h2 style="margin:0">Reto 1 · Radar</h2>
+              <p style="margin:0">El borrador cita un artículo de 2021 sin registro real. ¿Qué dimensión priorizas?</p>
+            </div>
+          </div>
           ${opts.map(o => `<button class="choice ${state.riskChoice===o.id?"selected":""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
           ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.tag}</span><br/>${chosen.fb}</div>` : ""}`;
       } else if (s === 2) {
         const ok = JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
         main.innerHTML = `
-          <h2>Reto 2 · Tubería</h2>
-          <p>Ordena los pasos de auditoría y presiona <strong>Validar</strong> para pasar al Reto 3A.</p>
+          <div class="screen-head">
+            <div class="scene-art">${ART.pipe}</div>
+            <div>
+              <h2 style="margin:0">Reto 2 · Tubería</h2>
+              <p style="margin:0">Ordena los pasos de auditoría y presiona <strong>Validar</strong> para pasar al Reto 3A.</p>
+            </div>
+          </div>
           ${state.pipeline.map((step, i) => `
             <div class="pipe-row">
               <span><strong>${i+1}.</strong> ${step}</span>
@@ -435,7 +509,13 @@
           ["i3", "Correos y calificaciones de alumnos pegados en el chat", "riesgo", "Privacidad: exponer datos personales es riesgo crítico."]
         ];
         main.innerHTML = `
-          <h2>Reto 3A · Clasificador de fuentes</h2>
+          <div class="screen-head">
+            <div class="scene-art">${ART.classify}</div>
+            <div>
+              <h2 style="margin:0">Reto 3A · Clasificador de fuentes</h2>
+              <p style="margin:0">Etiqueta cada elemento según su respaldo y nivel de riesgo.</p>
+            </div>
+          </div>
           ${items.map(([id, label, ans, fb]) => {
             const val = state.itemClasses[id];
             const ok = val === ans;
@@ -457,7 +537,13 @@
           ["c3", "Ejemplo que asume un solo perfil cultural", "Sesgos", "Refleja sesgo de representación."]
         ];
         main.innerHTML = `
-          <h2>Reto 3B · Asociación de criterios</h2>
+          <div class="screen-head">
+            <div class="scene-art">${ART.classify}</div>
+            <div>
+              <h2 style="margin:0">Reto 3B · Asociación de criterios</h2>
+              <p style="margin:0">Relaciona cada señal de alerta con el criterio adecuado.</p>
+            </div>
+          </div>
           ${rows.map(([k, txt, ans, note]) => {
             const val = state.criteriaMatches[k];
             const ok = val === ans;
@@ -479,8 +565,13 @@
           ? "Excelente criterio: identificaste alucinaciones, respetaste el orden de auditoría y clasificaste riesgos de privacidad y sesgos con rigor."
           : "Buen avance: ya completaste la misión. Revisa los retos con menor puntaje para reforzar el contraste de fuentes y la protección de datos.";
         main.innerHTML = `
-          <h2>Resultado final</h2>
-          <p>Estudiante: <strong>${state.studentName || "Participante"}</strong></p>
+          <div class="screen-head">
+            <div class="scene-art">${ART.trophy}</div>
+            <div>
+              <h2 style="margin:0">Resultado final</h2>
+              <p style="margin:0">Estudiante: <strong>${state.studentName || "Participante"}</strong></p>
+            </div>
+          </div>
           <div class="score-box">
             <div class="meta">PUNTUACIÓN OBTENIDA</div>
             <div class="score-num">${score} / 100</div>
