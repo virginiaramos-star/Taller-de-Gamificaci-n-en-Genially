@@ -22,28 +22,28 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: clamp(15px, 1.45vw, 18px);
+      font-size: clamp(13.5px, 1.15vw, 16px);
       background:
         radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.14), transparent 36%),
         radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.14), transparent 36%),
         radial-gradient(circle at 82% 92%, rgba(22, 163, 74, 0.12), transparent 38%),
         var(--bg);
       color: var(--ink);
-      padding: 10px;
-      min-height: 100vh;
+      padding: 8px;
+      height: 100dvh;
+      overflow: hidden;
     }
     .app {
       width: 100%;
-      max-width: none;
-      min-height: calc(100vh - 20px);
+      height: calc(100dvh - 16px);
       margin: 0 auto;
       background: var(--panel);
       border: 2px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 18px 40px rgba(23, 32, 51, 0.11);
+      box-shadow: 0 14px 32px rgba(23, 32, 51, 0.11);
     }
 
     /* Portada limpia: oculta todo lo demás */
@@ -53,8 +53,8 @@
       display: none;
     }
     .app.landing-mode main {
-      padding: clamp(20px, 4vw, 44px) clamp(16px, 3vw, 32px);
-      min-height: calc(100vh - 20px);
+      padding: clamp(12px, 2.2vh, 28px) clamp(16px, 3vw, 32px);
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -62,16 +62,16 @@
     }
     .landing-wrap {
       width: 100%;
-      max-width: 920px;
+      max-width: 900px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: clamp(10px, 1.8vh, 18px);
     }
     .landing-title {
       margin: 0;
-      font-size: clamp(32px, 5.2vw, 52px);
+      font-size: clamp(26px, 4.4vh, 46px);
       font-weight: 950;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, var(--blue), var(--purple), var(--green));
@@ -82,63 +82,63 @@
     .landing-objective {
       margin: 0;
       max-width: 780px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 2px solid var(--border);
       border-left: 6px solid var(--purple);
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: clamp(15px, 2vw, 18px);
-      line-height: 1.5;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: clamp(13.5px, 1.6vh, 16.5px);
+      line-height: 1.4;
       color: var(--ink);
       text-align: left;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
     }
-    .landing-objective strong {
-      color: var(--blue);
-    }
+    .landing-objective strong { color: var(--blue); }
     .landing-art {
-      width: min(520px, 82vw);
+      width: min(440px, 68vw);
+      max-height: 28vh;
       height: auto;
-      filter: drop-shadow(0 14px 24px rgba(37, 99, 235, 0.16));
+      filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.16));
     }
     .start-btn {
       background: linear-gradient(90deg, var(--blue), var(--purple));
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 16px 48px;
-      font-size: 20px;
+      padding: 12px 42px;
+      font-size: clamp(16px, 2vh, 19px);
       font-weight: 900;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.28);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .start-btn:hover {
       transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.34);
+      box-shadow: 0 14px 26px rgba(37, 99, 235, 0.34);
     }
 
     header {
-      padding: 16px 24px;
+      padding: 10px 20px;
       background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 55%, #fefce8 100%);
       border-bottom: 2px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+      flex: 0 0 auto;
     }
-    .title { font-weight: 900; font-size: 22px; color: var(--blue); }
-    .meta { color: var(--muted); font-size: 14px; }
+    .title { font-weight: 900; font-size: clamp(18px, 2vw, 21px); color: var(--blue); line-height: 1.15; }
+    .meta { color: var(--muted); font-size: 12.5px; }
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .pill {
       background: #ffffff;
       border: 2px solid var(--blue);
       color: var(--blue);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13.5px;
+      padding: 4px 12px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .ficha-btn {
@@ -146,28 +146,32 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 13.5px;
+      padding: 6px 14px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
     }
     .stepper {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      padding: 12px 24px;
+      gap: 6px;
+      padding: 8px 20px;
       background: var(--soft);
       border-bottom: 2px solid var(--border);
+      flex: 0 0 auto;
     }
     .step-btn {
       border: 2px solid var(--border);
       background: #ffffff;
       color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 13.5px;
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .step-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
     .step-btn.done { background: #dcfce7; color: #166534; border-color: var(--green); }
@@ -175,40 +179,46 @@
 
     main {
       flex: 1 1 auto;
-      padding: clamp(16px, 2.5vw, 30px);
+      padding: clamp(10px, 1.8vh, 20px) clamp(14px, 2.2vw, 24px);
       min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
     }
-    h2 { margin: 0 0 8px; font-size: 25px; }
-    h3 { margin: 0 0 6px; font-size: 17px; }
-    p { color: var(--muted); line-height: 1.55; margin: 0 0 14px; font-size: 16px; }
+    h2 { margin: 0 0 4px; font-size: clamp(19px, 2.4vh, 23px); line-height: 1.2; }
+    h3 { margin: 0 0 4px; font-size: 15px; line-height: 1.25; }
+    p { color: var(--muted); line-height: 1.38; margin: 0 0 8px; font-size: clamp(13px, 1.5vh, 15px); }
     .scene-art {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
       background: var(--soft);
       border: 2px solid var(--border);
       display: grid;
       place-items: center;
       flex: 0 0 auto;
     }
+    .scene-art svg { width: 36px; height: 36px; }
     .screen-head {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .card {
       background: #ffffff;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 10px 14px;
     }
-    .c-blue { border-top: 5px solid var(--blue); }
-    .c-green { border-top: 5px solid var(--green); }
-    .c-yellow { border-top: 5px solid var(--yellow); }
-    .c-red { border-top: 5px solid var(--red); }
-    .c-purple { border-top: 5px solid var(--purple); }
+    .c-blue { border-top: 4px solid var(--blue); }
+    .c-green { border-top: 4px solid var(--green); }
+    .c-yellow { border-top: 4px solid var(--yellow); }
+    .c-red { border-top: 4px solid var(--red); }
+    .c-purple { border-top: 4px solid var(--purple); }
 
     .choice {
       width: 100%;
@@ -216,32 +226,35 @@
       background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 10px;
+      padding: 9px 14px;
       cursor: pointer;
-      margin-bottom: 10px;
-      font-size: 16px;
+      margin-bottom: 6px;
+      font-size: clamp(13.5px, 1.6vh, 15.5px);
       font-weight: 600;
+      line-height: 1.3;
     }
-    .choice:hover { border-color: var(--purple); background: #faf5ff; }
+    .choice:hover:not(:disabled) { border-color: var(--purple); background: #faf5ff; }
     .choice.selected { border-color: var(--blue); background: #eff6ff; }
+    .choice:disabled { cursor: not-allowed; opacity: 0.78; }
 
     .feedback {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 15.5px;
-      line-height: 1.55;
+      margin-top: 4px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: clamp(13px, 1.45vh, 14.5px);
+      line-height: 1.38;
     }
     .tag {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 10px;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-right: 6px;
+      margin-bottom: 3px;
     }
     .ok { background: #dcfce7; color: #14532d; border: 2px solid var(--green); }
     .ok .tag { background: var(--green); color: #fff; }
@@ -255,35 +268,37 @@
       background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
+      border-radius: 9px;
+      padding: 8px 12px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 14.5px;
     }
     input:focus, select:focus { outline: none; border-color: var(--blue); }
+    select:disabled { background: #f1f5f9; color: var(--muted); cursor: not-allowed; }
 
     .pipe-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
       border: 2px solid var(--border);
-      border-left: 6px solid var(--purple);
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 10px;
-      font-size: 15.5px;
+      border-left: 5px solid var(--purple);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: clamp(13px, 1.5vh, 14.5px);
     }
     .mini-btn, .nav-btn {
       border: 2px solid transparent;
-      border-radius: 11px;
-      padding: 10px 18px;
+      border-radius: 10px;
+      padding: 8px 16px;
       cursor: pointer;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
     }
-    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 8px 14px; font-size: 14px; }
+    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 6px 12px; font-size: 13px; }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-sec { background: #ffffff; color: var(--ink); border-color: var(--border); }
     .btn-pri { background: var(--blue); color: #ffffff; }
     .btn-green { background: var(--green); color: #ffffff; }
@@ -294,68 +309,74 @@
     .score-box {
       background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 55%, #dcfce7 100%);
       border: 2px solid var(--purple);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 12px 16px;
       text-align: center;
-      margin: 12px 0 16px;
+      margin: 4px 0 6px;
     }
-    .score-num { font-size: 40px; font-weight: 900; color: var(--purple); line-height: 1.15; }
+    .score-num { font-size: clamp(26px, 4vh, 34px); font-weight: 900; color: var(--purple); line-height: 1.1; }
     .breakdown-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
       text-align: left;
     }
     .mini-card {
       background: #ffffff;
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: 10px;
+      padding: 8px 10px;
     }
     .bar-bg {
-      height: 9px;
+      height: 7px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .bar-fill { height: 100%; border-radius: 999px; }
 
     .download-box {
       background: #f8faff;
       border: 2px solid var(--blue);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-top: 14px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .info-strip {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 11px;
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 10px;
       background: #eff6ff;
-      border-left: 5px solid var(--blue);
+      border-left: 4px solid var(--blue);
       color: #1e3a8a;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 600;
     }
     footer {
-      padding: 14px 24px;
+      padding: 10px 20px;
       background: var(--soft);
       border-top: 2px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex: 0 0 auto;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 780px) {
+      .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
       .stepper { grid-template-columns: repeat(3, 1fr); }
-      main { padding: 18px; }
+    }
+    @media (max-height: 640px) {
+      body { overflow: auto; height: auto; }
+      .app { height: auto; min-height: calc(100vh - 16px); overflow: visible; }
+      main { overflow: visible; }
     }
   </style>
 </head>
@@ -364,7 +385,7 @@
     <header>
       <div>
         <div class="title">IA con criterio - Retos</div>
-        <div class="meta">Evaluación interactiva · 3 retos secuenciales</div>
+        <div class="meta">Evaluación interactiva · 3 retos secuenciales · 1 intento por reto</div>
       </div>
       <div class="header-actions">
         <span class="pill" id="scoreBadge">Puntaje: 0 / 100 (0%)</span>
@@ -374,7 +395,6 @@
     <nav class="stepper" id="stepper"></nav>
     <main id="screen"></main>
     <footer>
-      <button class="nav-btn btn-sec" id="prevBtn">Anterior</button>
       <div class="meta" id="progressText">Pantalla 1 de 6</div>
       <button class="nav-btn btn-pri" id="nextBtn">Siguiente</button>
     </footer>
@@ -442,6 +462,7 @@
       showFicha: false,
       studentName: "",
       riskChoice: null,
+      riskLocked: false,
       pipeline: [...INITIAL_PIPELINE],
       pipelineChecked: false,
       hintShown: false,
@@ -462,6 +483,7 @@
       state.showFicha = false;
       state.studentName = "";
       state.riskChoice = null;
+      state.riskLocked = false;
       state.pipeline = [...INITIAL_PIPELINE];
       state.pipelineChecked = false;
       state.hintShown = false;
@@ -473,11 +495,7 @@
     function isUnlocked(idx) {
       if (idx === 0) return true;
       if (idx === 1) return state.studentName.trim().length >= 2;
-      if (idx === 2) return state.riskChoice === "veracidad";
-      if (idx === 3) return state.pipelineChecked && JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
-      if (idx === 4) return state.itemClasses.i1 === "dudosa" && state.itemClasses.i2 === "verificable" && state.itemClasses.i3 === "riesgo";
-      if (idx === 5) return state.criteriaMatches.c1 === "Veracidad" && state.criteriaMatches.c2 === "Privacidad" && state.criteriaMatches.c3 === "Sesgos";
-      return false;
+      return true;
     }
 
     function breakdownScores() {
@@ -536,21 +554,9 @@
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
   <Styles>
-    <Style ss:ID="Header">
-      <Font ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#2563EB" ss:Pattern="Solid"/>
-    </Style>
-    <Style ss:ID="Title">
-      <Font ss:Bold="1" ss:Size="14" ss:Color="#7C3AED"/>
-    </Style>
-    <Style ss:ID="Bordered">
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-      </Borders>
-    </Style>
+    <Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#2563EB" ss:Pattern="Solid"/></Style>
+    <Style ss:ID="Title"><Font ss:Bold="1" ss:Size="14" ss:Color="#7C3AED"/></Style>
+    <Style ss:ID="Bordered"><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/></Borders></Style>
   </Styles>
   <Worksheet ss:Name="Resultados">
     <Table>
@@ -610,49 +616,40 @@
       const student = (state.studentName || "Participante").trim();
       const date = new Date().toLocaleString("es-ES");
       const msgLines = wrapPdfText(feedbackMessage(b.total), 72);
-
       const rows = [
         ["Reto 1 - Radar (Veracidad)", b.r1, 25, "0.15 0.39 0.92"],
         ["Reto 2 - Tuberia (Auditoria)", b.r2, 25, "0.49 0.23 0.93"],
         ["Reto 3A - Clasificador de fuentes", b.r3a, 25, "0.92 0.70 0.03"],
         ["Reto 3B - Asociacion de criterios", b.r3b, 25, "0.09 0.64 0.29"]
       ];
-
-      let ops = [];
-      ops.push("0.15 0.39 0.92 rg 0 712 612 80 re f");
-      ops.push("0.49 0.23 0.93 rg 430 712 182 80 re f");
-      ops.push("BT /F2 22 Tf 1 1 1 rg 40 754 Td (IA CON CRITERIO - RETOS) Tj ET");
-      ops.push("BT /F1 11 Tf 0.92 0.96 1 rg 40 732 Td (Reporte ilustrado de evaluacion interactiva) Tj ET");
-
-      ops.push("0.95 0.97 1 rg 40 605 532 88 re f");
-      ops.push("0.49 0.23 0.93 RG 2 w 40 605 532 88 re S");
-      ops.push(`BT /F2 12 Tf 0.09 0.13 0.20 rg 56 666 Td (Estudiante: ${pdfSafe(student)}) Tj ET`);
-      ops.push(`BT /F1 10.5 Tf 0.25 0.31 0.43 rg 56 646 Td (Fecha: ${pdfSafe(date)}) Tj ET`);
-      ops.push(`BT /F2 22 Tf 0.49 0.23 0.93 rg 430 648 Td (${b.total}/100) Tj ET`);
-      ops.push(`BT /F2 11 Tf 0.09 0.64 0.29 rg 430 626 Td (${b.total}% completado) Tj ET`);
-
-      ops.push("BT /F2 13 Tf 0.09 0.13 0.20 rg 40 568 Td (Desglose por reto) Tj ET");
+      let ops = [
+        "0.15 0.39 0.92 rg 0 712 612 80 re f",
+        "0.49 0.23 0.93 rg 430 712 182 80 re f",
+        "BT /F2 22 Tf 1 1 1 rg 40 754 Td (IA CON CRITERIO - RETOS) Tj ET",
+        "BT /F1 11 Tf 0.92 0.96 1 rg 40 732 Td (Reporte ilustrado de evaluacion interactiva) Tj ET",
+        "0.95 0.97 1 rg 40 605 532 88 re f",
+        "0.49 0.23 0.93 RG 2 w 40 605 532 88 re S",
+        `BT /F2 12 Tf 0.09 0.13 0.20 rg 56 666 Td (Estudiante: ${pdfSafe(student)}) Tj ET`,
+        `BT /F1 10.5 Tf 0.25 0.31 0.43 rg 56 646 Td (Fecha: ${pdfSafe(date)}) Tj ET`,
+        `BT /F2 22 Tf 0.49 0.23 0.93 rg 430 648 Td (${b.total}/100) Tj ET`,
+        `BT /F2 11 Tf 0.09 0.64 0.29 rg 430 626 Td (${b.total}% completado) Tj ET`,
+        "BT /F2 13 Tf 0.09 0.13 0.20 rg 40 568 Td (Desglose por reto) Tj ET"
+      ];
       let y = 540;
       for (const [label, pts, maxPts, rgb] of rows) {
-        ops.push("0.98 0.99 1 rg 40 " + (y - 10) + " 532 44 re f");
-        ops.push("0.84 0.88 0.97 RG 1 w 40 " + (y - 10) + " 532 44 re S");
-        ops.push(`BT /F2 11 Tf 0.09 0.13 0.20 rg 54 ${y + 12} Td (${pdfSafe(label)}) Tj ET`);
-        ops.push(`BT /F2 11 Tf 0.15 0.39 0.92 rg 490 ${y + 12} Td (${pts} / ${maxPts}) Tj ET`);
-        ops.push("0.88 0.91 0.96 rg 54 " + (y - 2) + " 380 8 re f");
+        ops.push(`0.98 0.99 1 rg 40 ${y - 10} 532 44 re f`, `0.84 0.88 0.97 RG 1 w 40 ${y - 10} 532 44 re S`);
+        ops.push(`BT /F2 11 Tf 0.09 0.13 0.20 rg 54 ${y + 12} Td (${pdfSafe(label)}) Tj ET`, `BT /F2 11 Tf 0.15 0.39 0.92 rg 490 ${y + 12} Td (${pts} / ${maxPts}) Tj ET`);
+        ops.push(`0.88 0.91 0.96 rg 54 ${y - 2} 380 8 re f`);
         const wBar = Math.round((pts / maxPts) * 380);
         if (wBar > 0) ops.push(`${rgb} rg 54 ${y - 2} ${wBar} 8 re f`);
         y -= 58;
       }
-
-      ops.push("0.86 0.99 0.91 rg 40 230 532 95 re f");
-      ops.push("0.09 0.64 0.29 RG 2 w 40 230 532 95 re S");
-      ops.push("BT /F2 12 Tf 0.08 0.33 0.18 rg 56 300 Td (Retroalimentacion final) Tj ET");
+      ops.push("0.86 0.99 0.91 rg 40 230 532 95 re f", "0.09 0.64 0.29 RG 2 w 40 230 532 95 re S", "BT /F2 12 Tf 0.08 0.33 0.18 rg 56 300 Td (Retroalimentacion final) Tj ET");
       let ry = 278;
       for (const line of msgLines) {
         ops.push(`BT /F1 11 Tf 0.08 0.33 0.18 rg 56 ${ry} Td (${line}) Tj ET`);
         ry -= 18;
       }
-
       const stream = ops.join("\n");
       const objects = [
         "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
@@ -662,20 +659,13 @@
         "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj",
         `6 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj`
       ];
-
       let pdf = "%PDF-1.4\n";
       const offsets = [0];
-      for (const obj of objects) {
-        offsets.push(pdf.length);
-        pdf += obj + "\n";
-      }
+      for (const obj of objects) { offsets.push(pdf.length); pdf += obj + "\n"; }
       const xrefPos = pdf.length;
       pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-      for (let i = 1; i <= objects.length; i++) {
-        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
-      }
+      for (let i = 1; i <= objects.length; i++) pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
       pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-
       triggerDownload(`ia-con-criterio-${slugName(student)}.pdf`, pdf, "application/pdf");
     }
 
@@ -684,13 +674,11 @@
       document.getElementById("scoreBadge").textContent = `Puntaje: ${score} / 100 (${score}%)`;
       if (state.showFicha) {
         document.getElementById("progressText").textContent = "Ficha técnica de retos";
-        document.getElementById("prevBtn").disabled = true;
         document.getElementById("nextBtn").disabled = true;
         return;
       }
       const s = state.screen;
       document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 6 · ${screens[s]}`;
-      document.getElementById("prevBtn").disabled = s === 0;
       document.getElementById("nextBtn").disabled = s < 5 ? !isUnlocked(s + 1) : false;
       document.getElementById("nextBtn").textContent = s === 5 ? "Reiniciar (0%)" : "Siguiente";
     }
@@ -705,12 +693,37 @@
     }
 
     function movePipeline(idx, dir) {
+      if (state.pipelineChecked) return;
       const t = idx + dir;
       if (t < 0 || t >= state.pipeline.length) return;
       const copy = [...state.pipeline];
       [copy[idx], copy[t]] = [copy[t], copy[idx]];
       state.pipeline = copy;
-      state.pipelineChecked = false;
+      render();
+    }
+
+    function selectRisk(id) {
+      if (state.riskLocked) return;
+      state.riskChoice = id;
+      state.riskLocked = true;
+      render();
+    }
+
+    function validatePipeline() {
+      if (state.pipelineChecked) return;
+      state.pipelineChecked = true;
+      render();
+    }
+
+    function classifyItem(id, val) {
+      if (state.itemClasses[id]) return;
+      state.itemClasses[id] = val;
+      render();
+    }
+
+    function matchCriteria(key, val) {
+      if (!val || state.criteriaMatches[key]) return;
+      state.criteriaMatches[key] = val;
       render();
     }
 
@@ -725,26 +738,14 @@
           <div class="scene-art">${ART.classify}</div>
           <div style="flex:1">
             <h2 style="margin:0">Ficha técnica de retos</h2>
-            <p style="margin:0">Cómo se enlazan los conceptos de la microsecuencia y qué desbloquea cada paso.</p>
+            <p style="margin:0">1 intento por reto · avance libre hasta el cierre.</p>
           </div>
           <button class="mini-btn btn-pri" onclick="toggleFicha()">Volver</button>
         </div>
         <div class="grid">
-          <div class="card c-red">
-            <h3>Reto 1 · Radar</h3>
-            <p><strong>Concepto:</strong> veracidad y alucinaciones.</p>
-            <p style="margin:0"><strong>Pase:</strong> elegir Veracidad abre el Reto 2.</p>
-          </div>
-          <div class="card c-purple">
-            <h3>Reto 2 · Tubería</h3>
-            <p><strong>Concepto:</strong> detectar → contrastar → reformular → registrar.</p>
-            <p style="margin:0"><strong>Pase:</strong> validar el orden abre el Reto 3A.</p>
-          </div>
-          <div class="card c-yellow">
-            <h3>Reto 3 (A y B) · Clasificador</h3>
-            <p><strong>Concepto:</strong> fuentes (3A) y criterios de ética/sesgo/privacidad (3B).</p>
-            <p style="margin:0"><strong>Pase:</strong> completar ambos desbloquea el cierre.</p>
-          </div>
+          <div class="card c-red"><h3>Reto 1 · Radar</h3><p style="margin:0">Veracidad y alucinaciones. Respuesta bloqueada tras elegir.</p></div>
+          <div class="card c-purple"><h3>Reto 2 · Tubería</h3><p style="margin:0">Detectar → contrastar → reformular → registrar. Se bloquea al validar.</p></div>
+          <div class="card c-yellow"><h3>Reto 3 (A y B)</h3><p style="margin:0">Fuentes (3A) y criterios (3B). 1 intento por fila o selector.</p></div>
         </div>`;
     }
 
@@ -772,18 +773,18 @@
       if (s === 0) {
         main.innerHTML = `
           <h2>Registro y misión</h2>
-          <p><strong>Objetivo de aprendizaje:</strong> ${OBJECTIVE_TEXT}</p>
-          <p>Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Audítala en <strong>3 retos secuenciales</strong> para practicar verificación crítica.</p>
-          <div class="grid" style="margin-bottom:14px">
-            <div class="card c-blue"><h3>1. Radar</h3><p style="margin:0">Identifica qué dimensión priorizar ante una cita dudosa.</p></div>
-            <div class="card c-purple"><h3>2. Tubería</h3><p style="margin:0">Ordena el flujo de verificación con pista técnica.</p></div>
-            <div class="card c-green"><h3>3. Clasificador (A y B)</h3><p style="margin:0">Clasifica fuentes y asocia criterios de control.</p></div>
+          <p><strong>Objetivo:</strong> ${OBJECTIVE_TEXT}</p>
+          <p>Audita una guía con IA generativa que incluye <strong>referencias inexistentes</strong> en <strong>3 retos secuenciales</strong>.</p>
+          <div class="grid">
+            <div class="card c-blue"><h3>1. Radar</h3><p style="margin:0">Dimensión prioritaria ante cita dudosa.</p></div>
+            <div class="card c-purple"><h3>2. Tubería</h3><p style="margin:0">Orden de verificación con pista técnica.</p></div>
+            <div class="card c-green"><h3>3. Clasificador (A y B)</h3><p style="margin:0">Fuentes y criterios de control.</p></div>
           </div>
           <div class="card c-yellow">
-            <label class="meta" for="studentInput"><strong>Nombre del estudiante</strong> (escribe al menos 2 letras para habilitar el Reto 1)</label>
+            <label class="meta" for="studentInput"><strong>Nombre del estudiante</strong> (mínimo 2 letras para habilitar Reto 1)</label>
             <input id="studentInput" type="text" placeholder="Ej. Camila Rojas" />
           </div>
-          <div class="info-strip">Cada reto tiene retroalimentación inmediata y se desbloquea al resolverlo.</div>`;
+          <div class="info-strip">Modo quiz: 1 intento por reto; puedes avanzar hasta el final aunque falles.</div>`;
         const input = document.getElementById("studentInput");
         input.value = state.studentName;
         input.addEventListener("input", (e) => {
@@ -793,9 +794,9 @@
         });
       } else if (s === 1) {
         const opts = [
-          { id: "veracidad", txt: "Priorizar Veracidad: auditar las citas inexistentes antes de usar la guía.", cls: "ok", tag: "Concepto validado", fb: "<strong>Alucinaciones y Veracidad:</strong> una cita inventada invalida el rigor académico. Ya puedes pasar al Reto 2." },
-          { id: "estilo", txt: "Priorizar Estética: cambiar formato y colores sin revisar fuentes.", cls: "warn", tag: "Reintenta", fb: "<strong>Por qué falla:</strong> el diseño no corrige <em>veracidad</em>. Revisa la cita antes de avanzar." },
-          { id: "rapidez", txt: "Priorizar Velocidad: publicar el borrador tal como salió.", cls: "bad", tag: "Riesgo alto", fb: "<strong>Por qué falla:</strong> publicar sin auditar propaga errores. Selecciona Veracidad." }
+          { id: "veracidad", txt: "Priorizar Veracidad: auditar las citas inexistentes antes de usar la guía.", cls: "ok", tag: "Validado", fb: "Una cita inventada invalida el rigor académico." },
+          { id: "estilo", txt: "Priorizar Estética: cambiar formato y colores sin revisar fuentes.", cls: "warn", tag: "Bloqueado", fb: "El diseño no corrige veracidad. Puedes avanzar." },
+          { id: "rapidez", txt: "Priorizar Velocidad: publicar el borrador tal como salió.", cls: "bad", tag: "Riesgo alto", fb: "Publicar sin auditar propaga errores. Puedes avanzar." }
         ];
         const chosen = opts.find(o => o.id === state.riskChoice);
         main.innerHTML = `
@@ -803,11 +804,11 @@
             <div class="scene-art">${ART.radar}</div>
             <div>
               <h2 style="margin:0">Reto 1 · Radar</h2>
-              <p style="margin:0">El borrador cita un artículo de 2021 sin registro real. ¿Qué dimensión priorizas?</p>
+              <p style="margin:0">Artículo de 2021 sin registro real. ¿Qué dimensión priorizas? (1 intento)</p>
             </div>
           </div>
-          ${opts.map(o => `<button class="choice ${state.riskChoice===o.id?"selected":""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
-          ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.tag}</span><br/>${chosen.fb}</div>` : ""}`;
+          ${opts.map(o => `<button class="choice ${state.riskChoice===o.id?"selected":""}" ${state.riskLocked?"disabled":""} onclick="selectRisk('${o.id}')">${o.txt}</button>`).join("")}
+          ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.tag}</span>${chosen.fb}</div>` : ""}`;
       } else if (s === 2) {
         const ok = JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
         main.innerHTML = `
@@ -815,49 +816,52 @@
             <div class="scene-art">${ART.pipe}</div>
             <div>
               <h2 style="margin:0">Reto 2 · Tubería</h2>
-              <p style="margin:0">Ordena los pasos de auditoría y presiona <strong>Validar</strong> para pasar al Reto 3A.</p>
+              <p style="margin:0">Ordena los pasos y presiona <strong>Validar</strong> (1 intento; luego se bloquea).</p>
             </div>
           </div>
           ${state.pipeline.map((step, i) => `
             <div class="pipe-row">
               <span><strong>${i+1}.</strong> ${step}</span>
-              <div>
-                <button class="mini-btn" onclick="movePipeline(${i},-1)">↑</button>
-                <button class="mini-btn" onclick="movePipeline(${i},1)">↓</button>
+              <div style="display:flex;gap:4px">
+                <button class="mini-btn" ${state.pipelineChecked?"disabled":""} onclick="movePipeline(${i},-1)">↑</button>
+                <button class="mini-btn" ${state.pipelineChecked?"disabled":""} onclick="movePipeline(${i},1)">↓</button>
               </div>
             </div>`).join("")}
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="mini-btn btn-green" onclick="state.pipelineChecked=true;render()">Validar</button>
-            <button class="mini-btn btn-purple" onclick="state.hintShown=true;render()">Pista técnica</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="mini-btn btn-green" ${state.pipelineChecked?"disabled":""} onclick="validatePipeline()">Validar</button>
+            <button class="mini-btn btn-purple" ${state.pipelineChecked?"disabled":""} onclick="state.hintShown=true;render()">Pista técnica</button>
           </div>
-          ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista</span><br/>Primero detectas la alerta, luego contrastas en fuentes reales, después reformulas el prompt y al final registras.</div>` : ""}
-          ${state.pipelineChecked ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Reto 2 superado":"Reintenta"}</span><br/>${ok?"Secuencia correcta: garantiza trazabilidad antes de publicar.":"Ese orden aún no protege contra alucinaciones. Ajusta y valida."}</div>` : ""}`;
+          ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista</span>Detecta → contrasta → reformula → registra.</div>` : ""}
+          ${state.pipelineChecked ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Superado":"Agotado"}</span>${ok?"Secuencia correcta.":"Orden bloqueado; puedes avanzar."}</div>` : ""}`;
       } else if (s === 3) {
         const items = [
-          ["i1", "Cita 'López et al. (2022)' sin DOI ni índice", "dudosa", "Veracidad: sin respaldo es referencia dudosa."],
-          ["i2", "Normativa oficial vigente sobre consentimiento informado", "verificable", "Contraste: verificable en fuente institucional."],
-          ["i3", "Correos y calificaciones de alumnos pegados en el chat", "riesgo", "Privacidad: exponer datos personales es riesgo crítico."]
+          ["i1", "Cita 'López et al. (2022)' sin DOI ni índice", "dudosa", "Sin respaldo es referencia dudosa."],
+          ["i2", "Normativa oficial vigente sobre consentimiento informado", "verificable", "Verificable en fuente institucional."],
+          ["i3", "Correos y calificaciones de alumnos pegados en el chat", "riesgo", "Datos personales: riesgo crítico."]
         ];
         main.innerHTML = `
           <div class="screen-head">
             <div class="scene-art">${ART.classify}</div>
             <div>
               <h2 style="margin:0">Reto 3A · Clasificador de fuentes</h2>
-              <p style="margin:0">Etiqueta cada elemento según su respaldo y nivel de riesgo.</p>
+              <p style="margin:0">Etiqueta cada elemento (1 intento por fila).</p>
             </div>
           </div>
           ${items.map(([id, label, ans, fb]) => {
             const val = state.itemClasses[id];
+            const locked = Boolean(val);
             const ok = val === ans;
             return `
-              <div class="card c-yellow" style="margin-bottom:12px">
-                <strong>${label}</strong>
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-                  ${[["verificable","Verificable"],["dudosa","Cita dudosa"],["riesgo","Riesgo privacidad"]].map(([v,t]) =>
-                    `<button class="mini-btn ${val===v?"btn-pri":""}" onclick="state.itemClasses['${id}']='${v}';render()">${t}</button>`
-                  ).join("")}
+              <div class="card c-yellow">
+                <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                  <strong>${label}</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${[["verificable","Verificable"],["dudosa","Cita dudosa"],["riesgo","Riesgo privacidad"]].map(([v,t]) =>
+                      `<button class="mini-btn ${val===v?"btn-pri":""}" ${locked?"disabled":""} onclick="classifyItem('${id}','${v}')">${t}</button>`
+                    ).join("")}
+                  </div>
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Bien":"Reintenta"}</span> ${ok?fb:"Revisa si es dato personal, norma verificable o cita sin respaldo."}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Bien":"Agotado"}</span>${ok?fb:"Respuesta bloqueada."}</div>` : ""}
               </div>`;
           }).join("")}`;
       } else if (s === 4) {
@@ -871,22 +875,23 @@
             <div class="scene-art">${ART.classify}</div>
             <div>
               <h2 style="margin:0">Reto 3B · Asociación de criterios</h2>
-              <p style="margin:0">Relaciona cada señal de alerta con el criterio adecuado.</p>
+              <p style="margin:0">Relaciona cada alerta con su criterio (1 intento por fila).</p>
             </div>
           </div>
           ${rows.map(([k, txt, ans, note]) => {
             const val = state.criteriaMatches[k];
+            const locked = Boolean(val);
             const ok = val === ans;
             return `
-              <div class="card c-purple" style="margin-bottom:12px">
-                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+              <div class="card c-purple">
+                <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
                   <strong>${txt}</strong>
-                  <select style="max-width:220px" onchange="state.criteriaMatches['${k}']=this.value;render()">
+                  <select style="max-width:210px" ${locked?"disabled":""} onchange="matchCriteria('${k}',this.value)">
                     <option value="">Elige criterio...</option>
                     ${["Veracidad","Privacidad","Sesgos"].map(o => `<option ${val===o?"selected":""}>${o}</option>`).join("")}
                   </select>
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"warn"}"><span class="tag">${ok?"Alineado":"Reintenta"}</span> ${note}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"warn"}"><span class="tag">${ok?"Alineado":"Agotado"}</span>${note}</div>` : ""}
               </div>`;
           }).join("")}`;
       } else {
@@ -912,23 +917,20 @@
             <div class="breakdown-grid">
               ${bars.map(([lbl, pts, max, color]) => `
                 <div class="mini-card">
-                  <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700">
                     <span>${lbl}</span><span>${pts}/${max}</span>
                   </div>
                   <div class="bar-bg"><div class="bar-fill" style="width:${(pts/max)*100}%;background:${color}"></div></div>
                 </div>`).join("")}
             </div>
           </div>
-          <div class="feedback ok">
-            <span class="tag">Retroalimentación</span><br/>
-            ${msg}
-          </div>
+          <div class="feedback ok"><span class="tag">Retroalimentación</span>${msg}</div>
           <div class="download-box">
             <div>
               <h3 style="margin:0">Descargar resultado de los retos</h3>
-              <p style="margin:0;font-size:14.5px">Reporte ordenado e ilustrado disponible en PDF y Excel.</p>
+              <p style="margin:0;font-size:13px">Reporte disponible en PDF y Excel.</p>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="mini-btn btn-red" onclick="downloadPDF()">Descargar PDF</button>
               <button class="mini-btn btn-green" onclick="downloadExcel()">Descargar Excel</button>
             </div>
@@ -937,7 +939,7 @@
     }
 
     function notifyParentHeight() {
-      const h = document.getElementById("appRoot").scrollHeight + 24;
+      const h = document.getElementById("appRoot").scrollHeight + 16;
       window.parent?.postMessage({ type: "IAC_RESIZE", height: h }, "*");
     }
 
@@ -949,7 +951,6 @@
     function go(i) {
       if (isUnlocked(i)) { state.showFicha = false; state.screen = i; render(); }
     }
-    document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
     document.getElementById("nextBtn").onclick = () => {
       if (state.screen < 5 && isUnlocked(state.screen + 1)) state.screen++;
       else if (state.screen === 5) resetActivity(true);
