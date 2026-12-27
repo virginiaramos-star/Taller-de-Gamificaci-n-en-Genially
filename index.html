@@ -3,62 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IA con criterio — Centro de Retos</title>
+  <title>IA con criterio — Centro de retos</title>
   <style>
     :root {
-      --bg: #f4f7ff;
+      --bg: #f3f7ff;
       --panel: #ffffff;
       --soft: #eef3ff;
       --ink: #172033;
-      --muted: #4b5a78;
+      --muted: #4c5b78;
       --blue: #2563eb;
       --green: #16a34a;
       --red: #dc2626;
       --yellow: #eab308;
       --purple: #7c3aed;
-      --border: #d7e0f5;
+      --border: #d7e1f7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.14), transparent 36%),
-        radial-gradient(circle at 90% 15%, rgba(124, 58, 237, 0.14), transparent 36%),
-        radial-gradient(circle at 80% 90%, rgba(22, 163, 74, 0.12), transparent 38%),
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 92%, rgba(22, 163, 74, 0.12), transparent 38%),
         var(--bg);
       color: var(--ink);
-      padding: 18px;
+      padding: 12px;
     }
     .app {
-      max-width: 980px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--panel);
       border: 2px solid var(--border);
-      border-radius: 22px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(23, 32, 51, 0.1);
+      box-shadow: 0 14px 30px rgba(23, 32, 51, 0.09);
     }
     header {
-      padding: 18px 24px;
-      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 50%, #fefce8 100%);
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 55%, #fefce8 100%);
       border-bottom: 2px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .title { font-weight: 900; font-size: 20px; color: var(--blue); }
-    .meta { color: var(--muted); font-size: 13px; }
-    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .title { font-weight: 900; font-size: 17px; color: var(--blue); }
+    .meta { color: var(--muted); font-size: 12px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .pill {
       background: #ffffff;
       border: 2px solid var(--blue);
       color: var(--blue);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 800;
     }
     .ficha-btn {
@@ -66,16 +66,16 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
+      padding: 6px 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
     .stepper {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 7px;
-      padding: 12px 24px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      padding: 9px 18px;
       background: var(--soft);
       border-bottom: 2px solid var(--border);
     }
@@ -83,144 +83,143 @@
       border: 2px solid var(--border);
       background: #ffffff;
       color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 12px;
+      border-radius: 8px;
+      padding: 5px 4px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
-    .step-btn.active {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-    }
-    .step-btn.done {
-      background: #dcfce7;
-      color: #166534;
-      border-color: var(--green);
-    }
+    .step-btn.active { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .step-btn.done { background: #dcfce7; color: #166534; border-color: var(--green); }
     .step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    main { padding: 24px; min-height: 430px; }
-    h2 { margin: 0 0 8px; font-size: 23px; color: var(--ink); }
-    h3 { margin: 0 0 6px; font-size: 16px; }
-    p { color: var(--muted); line-height: 1.55; margin: 0 0 14px; }
-    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
+
+    main { padding: 16px 20px; min-height: 310px; }
+    h2 { margin: 0 0 6px; font-size: 19px; }
+    h3 { margin: 0 0 4px; font-size: 14px; }
+    p { color: var(--muted); line-height: 1.45; margin: 0 0 10px; font-size: 13.5px; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     .card {
       background: #ffffff;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 12px;
     }
-    .card.c-blue { border-top: 5px solid var(--blue); }
-    .card.c-green { border-top: 5px solid var(--green); }
-    .card.c-yellow { border-top: 5px solid var(--yellow); }
-    .card.c-red { border-top: 5px solid var(--red); }
-    .card.c-purple { border-top: 5px solid var(--purple); }
+    .c-blue { border-top: 4px solid var(--blue); }
+    .c-green { border-top: 4px solid var(--green); }
+    .c-yellow { border-top: 4px solid var(--yellow); }
+    .c-red { border-top: 4px solid var(--red); }
+    .c-purple { border-top: 4px solid var(--purple); }
+
     .choice {
       width: 100%;
       text-align: left;
       background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
+      border-radius: 10px;
+      padding: 9px 12px;
       cursor: pointer;
-      margin-bottom: 9px;
+      margin-bottom: 7px;
+      font-size: 13px;
       font-weight: 600;
     }
     .choice:hover { border-color: var(--purple); background: #faf5ff; }
     .choice.selected { border-color: var(--blue); background: #eff6ff; }
+
     .feedback {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      font-size: 14px;
-      line-height: 1.5;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
     }
     .tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 2px 9px;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
       border-radius: 999px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .ok { background: #dcfce7; border-color: var(--green); color: #14532d; }
-    .ok .tag { background: var(--green); color: #ffffff; }
-    .warn { background: #fef9c3; border-color: var(--yellow); color: #713f12; }
+    .ok { background: #dcfce7; color: #14532d; border: 1.5px solid var(--green); }
+    .ok .tag { background: var(--green); color: #fff; }
+    .warn { background: #fef9c3; color: #713f12; border: 1.5px solid var(--yellow); }
     .warn .tag { background: var(--yellow); color: #172033; }
-    .bad { background: #fee2e2; border-color: var(--red); color: #7f1d1d; }
-    .bad .tag { background: var(--red); color: #ffffff; }
-    input, select, textarea {
+    .bad { background: #fee2e2; color: #7f1d1d; border: 1.5px solid var(--red); }
+    .bad .tag { background: var(--red); color: #fff; }
+
+    input, select {
       width: 100%;
       background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 9px;
+      padding: 8px 10px;
       font-family: inherit;
+      font-size: 13.5px;
     }
+    input:focus, select:focus { outline: none; border-color: var(--blue); }
+
     .pipe-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: #ffffff;
       border: 2px solid var(--border);
-      border-left: 6px solid var(--purple);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 9px;
+      border-left: 5px solid var(--purple);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 7px;
+      font-size: 13px;
     }
     .mini-btn, .nav-btn {
       border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 9px 15px;
+      border-radius: 9px;
+      padding: 7px 12px;
       cursor: pointer;
       font-weight: 800;
+      font-size: 12.5px;
     }
-    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 7px 11px; font-size: 12px; }
+    .mini-btn { background: var(--soft); color: var(--ink); border-color: var(--border); padding: 5px 9px; font-size: 11.5px; }
     .btn-sec { background: #ffffff; color: var(--ink); border-color: var(--border); }
     .btn-pri { background: var(--blue); color: #ffffff; }
     .btn-green { background: var(--green); color: #ffffff; }
     .btn-purple { background: var(--purple); color: #ffffff; }
     .btn-pri:disabled, .btn-green:disabled { opacity: 0.45; cursor: not-allowed; }
-    .code-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--purple);
-      background: #f5f3ff;
-      border: 2px dashed var(--purple);
+
+    .score-box {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 2px solid var(--purple);
+      border-radius: 14px;
       padding: 14px;
-      border-radius: 12px;
       text-align: center;
-      margin: 12px 0;
+      margin: 10px 0 12px;
     }
-    .gate-banner {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
+    .score-num { font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; }
+    .info-strip {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
       background: #eff6ff;
-      border-left: 5px solid var(--blue);
+      border-left: 4px solid var(--blue);
       color: #1e3a8a;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
     }
     footer {
-      padding: 14px 24px;
+      padding: 11px 20px;
       background: var(--soft);
       border-top: 2px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    @media (max-width: 680px) {
-      .stepper { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 560px) {
+      .stepper { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -228,15 +227,15 @@
   <div class="app">
     <header>
       <div>
-        <div class="title">IA con criterio</div>
-        <div class="meta">Misión interactiva · Caso: material docente con referencias inexistentes</div>
+        <div class="title">IA con criterio · Centro de retos</div>
+        <div class="meta">Evaluación interactiva · 3 retos secuenciales</div>
       </div>
       <div class="header-actions">
         <span class="pill" id="scoreBadge">Puntaje: 0 / 100</span>
-        <button class="ficha-btn" onclick="toggleFicha()">Ficha técnica de retos</button>
+        <button class="ficha-btn" onclick="toggleFicha()">Ficha de retos</button>
         <label class="pill" style="cursor:pointer;border-color:var(--green);color:#166534;background:#dcfce7">
-          <input type="checkbox" onchange="state.docenteUnlock=this.checked;render()" style="width:auto;margin-right:5px" />
-          Modo docente
+          <input type="checkbox" id="docenteCheck" onchange="state.docenteUnlock=this.checked;renderStepper();updateNav();" style="width:auto;margin-right:4px" />
+          Docente
         </label>
       </div>
     </header>
@@ -244,7 +243,7 @@
     <main id="screen"></main>
     <footer>
       <button class="nav-btn btn-sec" id="prevBtn">Anterior</button>
-      <div class="meta" id="progressText">Pantalla 1 de 8</div>
+      <div class="meta" id="progressText">Pantalla 1 de 6</div>
       <button class="nav-btn btn-pri" id="nextBtn">Siguiente</button>
     </footer>
   </div>
@@ -254,70 +253,68 @@
       screen: 0,
       showFicha: false,
       docenteUnlock: false,
-      team: "",
+      studentName: "",
       riskChoice: null,
       pipeline: [
-        "Contrastación en repositorios y DOI reales",
-        "Detección de señales (alucinación, sesgo, privacidad)",
-        "Reformulación del prompt con restricciones",
+        "Contrastación en fuentes y DOI reales",
+        "Detección de alertas (alucinación, sesgo, privacidad)",
+        "Reformulación del prompt con límites",
         "Registro de trazabilidad y justificación"
       ],
       pipelineChecked: false,
       hintShown: false,
       itemClasses: {},
       criteriaMatches: { c1: "", c2: "", c3: "" },
-      promptChoice: null,
-      justification: "",
-      promptDraft: "",
-      checklist: [false, false, false]
+      feedbackNote: ""
     };
 
     const screens = [
-      "Acceso", "Mapa", "Reto 1 · Radar", "Reto 2 · Tubería",
-      "Reto 3A · Fuentes", "Reto 3B · Criterios", "Reto 3C · Decisión", "Reporte"
+      "Inicio", "Reto 1", "Reto 2", "Reto 3A", "Reto 3B", "Resultado"
     ];
 
     const correctPipeline = [
-      "Detección de señales (alucinación, sesgo, privacidad)",
-      "Contrastación en repositorios y DOI reales",
-      "Reformulación del prompt con restricciones",
+      "Detección de alertas (alucinación, sesgo, privacidad)",
+      "Contrastación en fuentes y DOI reales",
+      "Reformulación del prompt con límites",
       "Registro de trazabilidad y justificación"
     ];
 
     function isUnlocked(idx) {
-      if (state.docenteUnlock || idx <= 1) return true;
-      if (idx === 2) return state.team.trim().length >= 2;
-      if (idx === 3) return state.riskChoice === "veracidad";
-      if (idx === 4) return state.pipelineChecked && JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
-      if (idx === 5) return state.itemClasses.i1 === "dudosa" && state.itemClasses.i2 === "verificable" && state.itemClasses.i3 === "riesgo";
-      if (idx === 6) return state.criteriaMatches.c1 === "Veracidad" && state.criteriaMatches.c2 === "Privacidad" && state.criteriaMatches.c3 === "Sesgos";
-      if (idx === 7) return state.promptChoice === "b";
+      if (state.docenteUnlock || idx === 0) return true;
+      if (idx === 1) return state.studentName.trim().length >= 2;
+      if (idx === 2) return state.riskChoice === "veracidad";
+      if (idx === 3) return state.pipelineChecked && JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
+      if (idx === 4) return state.itemClasses.i1 === "dudosa" && state.itemClasses.i2 === "verificable" && state.itemClasses.i3 === "riesgo";
+      if (idx === 5) return state.criteriaMatches.c1 === "Veracidad" && state.criteriaMatches.c2 === "Privacidad" && state.criteriaMatches.c3 === "Sesgos";
       return false;
     }
 
     function calcScore() {
       let s = 0;
-      if (state.riskChoice === "veracidad") s += 20;
+      if (state.riskChoice === "veracidad") s += 25;
       if (JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline)) s += 25;
-      if (state.itemClasses.i1 === "dudosa") s += 10;
-      if (state.itemClasses.i2 === "verificable") s += 10;
-      if (state.itemClasses.i3 === "riesgo") s += 10;
-      if (state.criteriaMatches.c1 === "Veracidad") s += 5;
-      if (state.criteriaMatches.c2 === "Privacidad") s += 5;
-      if (state.criteriaMatches.c3 === "Sesgos") s += 5;
-      if (state.promptChoice === "b") s += 10;
+      if (state.itemClasses.i1 === "dudosa") s += 8;
+      if (state.itemClasses.i2 === "verificable") s += 9;
+      if (state.itemClasses.i3 === "riesgo") s += 8;
+      if (state.criteriaMatches.c1 === "Veracidad") s += 9;
+      if (state.criteriaMatches.c2 === "Privacidad") s += 8;
+      if (state.criteriaMatches.c3 === "Sesgos") s += 8;
       return Math.min(100, s);
     }
 
-    function missionCode() {
-      const score = calcScore();
-      const team = (state.team || "EQ01").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6) || "EQ01";
-      return `IAC-${team}-${score}PTS`;
-    }
-
-    function toggleFicha() {
-      state.showFicha = !state.showFicha;
-      render();
+    function updateHeaderAndNav() {
+      document.getElementById("scoreBadge").textContent = `Puntaje: ${calcScore()} / 100`;
+      if (state.showFicha) {
+        document.getElementById("progressText").textContent = "Ficha técnica de retos";
+        document.getElementById("prevBtn").disabled = true;
+        document.getElementById("nextBtn").disabled = true;
+        return;
+      }
+      const s = state.screen;
+      document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 6 · ${screens[s]}`;
+      document.getElementById("prevBtn").disabled = s === 0;
+      document.getElementById("nextBtn").disabled = s < 5 ? !isUnlocked(s + 1) : false;
+      document.getElementById("nextBtn").textContent = s === 5 ? "Reiniciar" : "Siguiente";
     }
 
     function renderStepper() {
@@ -325,7 +322,7 @@
       el.innerHTML = screens.map((label, i) => {
         const ok = isUnlocked(i);
         const done = ok && i < state.screen;
-        return `<button class="step-btn ${i === state.screen ? "active" : ""} ${done ? "done" : ""}" ${ok ? "" : "disabled"} onclick="go(${i})" title="${label}">${i + 1}</button>`;
+        return `<button class="step-btn ${i === state.screen ? "active" : ""} ${done ? "done" : ""}" ${ok ? "" : "disabled"} onclick="go(${i})">${i + 1}. ${label}</button>`;
       }).join("");
     }
 
@@ -339,195 +336,158 @@
       render();
     }
 
+    function toggleFicha() {
+      state.showFicha = !state.showFicha;
+      render();
+    }
+
     function renderFicha(main) {
       main.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
           <div>
-            <h2>Ficha técnica de retos y transición</h2>
-            <p style="margin:0">Cómo se conectan los conceptos de <strong>IA con criterio</strong> con cada reto y qué desbloquea el paso al siguiente.</p>
+            <h2>Ficha técnica de retos</h2>
+            <p style="margin:0">Cómo se enlazan los conceptos de la microsecuencia y qué desbloquea cada paso.</p>
           </div>
-          <button class="mini-btn btn-pri" onclick="toggleFicha()">Volver al reto</button>
+          <button class="mini-btn btn-pri" onclick="toggleFicha()">Volver</button>
         </div>
         <div class="grid">
-          <div class="card c-blue">
-            <span class="tag" style="background:var(--blue);color:#fff">Reto 1 · Radar</span>
-            <h3>Alucinaciones y Veracidad</h3>
-            <p><strong>Concepto:</strong> detectar citas inventadas antes de validar forma.</p>
-            <p style="margin:0"><strong>Pase:</strong> elegir <em>Veracidad</em> habilita la Tubería.</p>
+          <div class="card c-red">
+            <h3>Reto 1 · Radar</h3>
+            <p><strong>Concepto:</strong> veracidad y alucinaciones.</p>
+            <p style="margin:0"><strong>Pase:</strong> elegir Veracidad abre el Reto 2.</p>
           </div>
           <div class="card c-purple">
-            <span class="tag" style="background:var(--purple);color:#fff">Reto 2 · Tubería</span>
-            <h3>Secuencia de Auditoría</h3>
+            <h3>Reto 2 · Tubería</h3>
             <p><strong>Concepto:</strong> detectar → contrastar → reformular → registrar.</p>
-            <p style="margin:0"><strong>Pase:</strong> validar el orden correcto abre el Clasificador.</p>
+            <p style="margin:0"><strong>Pase:</strong> validar el orden abre el Reto 3A.</p>
           </div>
           <div class="card c-yellow">
-            <span class="tag" style="background:var(--yellow);color:#172033">Reto 3A–3B · Clasificador</span>
-            <h3>Fuentes, Sesgos y Privacidad</h3>
-            <p><strong>Concepto:</strong> separar datos verificables, citas dudosas y PII.</p>
-            <p style="margin:0"><strong>Pase:</strong> clasificar los 3 ítems y 3 criterios libera la Decisión.</p>
+            <h3>Reto 3 (A y B) · Clasificador</h3>
+            <p><strong>Concepto:</strong> fuentes (3A) y criterios de ética/sesgo/privacidad (3B).</p>
+            <p style="margin:0"><strong>Pase:</strong> completar ambos desbloquea el cierre.</p>
           </div>
-          <div class="card c-green">
-            <span class="tag" style="background:var(--green);color:#fff">Reto 3C · Decisión</span>
-            <h3>Prompt Acotado y Cierre</h3>
-            <p><strong>Concepto:</strong> límites explícitos, marcadores [SIN FUENTE] y ética.</p>
-            <p style="margin:0"><strong>Pase:</strong> elegir el prompt seguro genera el código final.</p>
-          </div>
-        </div>
-        <div class="gate-banner" style="margin-top:16px">
-          <strong>Código de misión actual:</strong> ${missionCode()} · <strong>Puntaje:</strong> ${calcScore()} / 100
         </div>`;
     }
 
     function render() {
       renderStepper();
+      updateHeaderAndNav();
       const main = document.getElementById("screen");
+      if (state.showFicha) { renderFicha(main); return; }
+
       const s = state.screen;
-      document.getElementById("scoreBadge").textContent = `Puntaje: ${calcScore()} / 100`;
-
-      if (state.showFicha) {
-        document.getElementById("progressText").textContent = "Ficha técnica de retos";
-        document.getElementById("prevBtn").disabled = true;
-        document.getElementById("nextBtn").disabled = true;
-        renderFicha(main);
-        return;
-      }
-
-      document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 8 · ${screens[s]}`;
-      document.getElementById("prevBtn").disabled = s === 0;
-      document.getElementById("nextBtn").disabled = s < 7 ? !isUnlocked(s + 1) : false;
-      document.getElementById("nextBtn").textContent = s === 7 ? "Reiniciar misión" : "Siguiente";
-
       if (s === 0) {
         main.innerHTML = `
-          <h2>1. Acceso a la misión</h2>
-          <p>Un docente preparó una guía con IA generativa que incluye citas inexistentes. Resuelve los 3 retos en orden para desbloquear el reporte final.</p>
-          <div class="card c-blue">
-            <label class="meta">Nombre del equipo o estudiante (mín. 2 caracteres)</label>
-            <input value="${state.team}" placeholder="Ej. Equipo Prisma" oninput="state.team=this.value;render()" />
+          <h2>IA con criterio · Centro de retos</h2>
+          <p>Un docente preparó una guía con IA generativa que incluye <strong>referencias inexistentes</strong>. Tu misión es auditarla en <strong>3 retos secuenciales</strong> (motivación → comprensión → aplicación → retroalimentación).</p>
+          <div class="grid" style="margin-bottom:10px">
+            <div class="card c-blue"><h3>1. Radar</h3><p style="margin:0">Identifica qué dimensión priorizar ante una cita dudosa.</p></div>
+            <div class="card c-purple"><h3>2. Tubería</h3><p style="margin:0">Ordena el flujo de verificación con pista técnica.</p></div>
+            <div class="card c-green"><h3>3. Clasificador (A y B)</h3><p style="margin:0">Clasifica fuentes y asocia criterios de control.</p></div>
           </div>
-          <div class="gate-banner">Avance progresivo: cada reto exige comprender su concepto antes de pasar al siguiente.</div>`;
+          <div class="card c-yellow">
+            <label class="meta" for="studentInput"><strong>Nombre del estudiante</strong> (escribe al menos 2 letras para habilitar el Reto 1)</label>
+            <input id="studentInput" type="text" placeholder="Ej. Camila Rojas" />
+          </div>
+          <div class="info-strip">Cada reto tiene retroalimentación inmediata y se desbloquea al resolverlo.</div>`;
+        const input = document.getElementById("studentInput");
+        input.value = state.studentName;
+        input.addEventListener("input", (e) => {
+          state.studentName = e.target.value;
+          renderStepper();
+          updateHeaderAndNav();
+        });
       } else if (s === 1) {
-        main.innerHTML = `
-          <h2>2. Mapa conceptual de retos</h2>
-          <div class="grid">
-            <div class="card c-red"><h3>Veracidad</h3><p>Contrastar citas, DOI y afirmaciones antes de publicar.</p></div>
-            <div class="card c-yellow"><h3>Sesgos</h3><p>Identificar exclusiones o generalizaciones indebidas.</p></div>
-            <div class="card c-purple"><h3>Privacidad</h3><p>Proteger correos, cédulas o datos personales en el prompt.</p></div>
-            <div class="card c-green"><h3>Trazabilidad</h3><p>Documentar límites del modelo y justificación docente.</p></div>
-          </div>`;
-      } else if (s === 2) {
         const opts = [
-          { id: "veracidad", txt: "Priorizar Veracidad: auditar las referencias inventadas antes de usar el material.", cls: "ok", tag: "Reto 1 superado", fb: "<strong>Alucinaciones y Veracidad:</strong> un LLM puede inventar citas plausibles. Verificar fuentes desbloquea el Reto 2." },
-          { id: "estilo", txt: "Priorizar Estética: cambiar colores y formato sin revisar citas.", cls: "warn", tag: "Reintenta · Reto 1", fb: "<strong>Por qué falla:</strong> el diseño visual no corrige <em>veracidad</em>. Revisa la cita antes de avanzar." },
-          { id: "rapidez", txt: "Priorizar Velocidad: publicar el borrador tal como salió.", cls: "bad", tag: "Riesgo alto · Reintenta", fb: "<strong>Por qué falla:</strong> publicar sin auditar propaga desinformación. Selecciona Veracidad." }
+          { id: "veracidad", txt: "Priorizar Veracidad: auditar las citas inexistentes antes de usar la guía.", cls: "ok", tag: "Concepto validado", fb: "<strong>Alucinaciones y Veracidad:</strong> una cita inventada invalida el rigor académico. Ya puedes pasar al Reto 2." },
+          { id: "estilo", txt: "Priorizar Estética: cambiar formato y colores sin revisar fuentes.", cls: "warn", tag: "Reintenta", fb: "<strong>Por qué falla:</strong> el diseño no corrige <em>veracidad</em>. Revisa la cita antes de avanzar." },
+          { id: "rapidez", txt: "Priorizar Velocidad: publicar el borrador tal como salió.", cls: "bad", tag: "Riesgo alto", fb: "<strong>Por qué falla:</strong> publicar sin auditar propaga errores. Selecciona Veracidad." }
         ];
         const chosen = opts.find(o => o.id === state.riskChoice);
         main.innerHTML = `
-          <h2>3. Reto 1 · Radar</h2>
-          <p>El borrador cita un artículo de 2021 que no aparece en ningún índice. ¿Qué dimensión priorizas?</p>
-          ${opts.map(o => `<button class="choice ${state.riskChoice === o.id ? "selected" : ""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
+          <h2>Reto 1 · Radar</h2>
+          <p>El borrador cita un artículo de 2021 sin registro real. ¿Qué dimensión priorizas?</p>
+          ${opts.map(o => `<button class="choice ${state.riskChoice===o.id?"selected":""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
           ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.tag}</span><br/>${chosen.fb}</div>` : ""}`;
-      } else if (s === 3) {
+      } else if (s === 2) {
         const ok = JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
         main.innerHTML = `
-          <h2>4. Reto 2 · Tubería de verificación</h2>
-          <p>Ordena los pasos y presiona <strong>Validar reto</strong> para pasar al Clasificador.</p>
+          <h2>Reto 2 · Tubería</h2>
+          <p>Ordena los pasos de auditoría y presiona <strong>Validar</strong> para pasar al Reto 3A.</p>
           ${state.pipeline.map((step, i) => `
             <div class="pipe-row">
-              <span><strong>${i + 1}.</strong> ${step}</span>
+              <span><strong>${i+1}.</strong> ${step}</span>
               <div>
                 <button class="mini-btn" onclick="movePipeline(${i},-1)">↑</button>
                 <button class="mini-btn" onclick="movePipeline(${i},1)">↓</button>
               </div>
             </div>`).join("")}
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="mini-btn btn-green" onclick="state.pipelineChecked=true;render()">Validar reto</button>
-            <button class="mini-btn btn-purple" onclick="state.hintShown=true;render()">Pista conceptual</button>
+            <button class="mini-btn btn-green" onclick="state.pipelineChecked=true;render()">Validar</button>
+            <button class="mini-btn btn-purple" onclick="state.hintShown=true;render()">Pista técnica</button>
           </div>
-          ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista</span><br/>Primero detectas la alerta, luego contrastas en fuentes reales, después reformulas el prompt y al final registras trazabilidad.</div>` : ""}
-          ${state.pipelineChecked ? `<div class="feedback ${ok ? "ok" : "bad"}"><span class="tag">${ok ? "Reto 2 superado" : "Reintenta"}</span><br/>${ok ? "Secuencia correcta: el control de calidad precede a la difusión." : "El orden aún no protege contra alucinaciones. Ajusta y valida de nuevo."}</div>` : ""}`;
-      } else if (s === 4) {
+          ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista</span><br/>Primero detectas la alerta, luego contrastas en fuentes reales, después reformulas el prompt y al final registras.</div>` : ""}
+          ${state.pipelineChecked ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Reto 2 superado":"Reintenta"}</span><br/>${ok?"Secuencia correcta: garantiza trazabilidad antes de publicar.":"Ese orden aún no protege contra alucinaciones. Ajusta y valida."}</div>` : ""}`;
+      } else if (s === 3) {
         const items = [
-          ["i1", "Cita 'López et al. (2022)' sin DOI ni índice", "dudosa", "<strong>Veracidad:</strong> sin respaldo documental es referencia dudosa."],
-          ["i2", "Normativa oficial vigente sobre consentimiento informado", "verificable", "<strong>Contraste:</strong> verificable en fuente institucional."],
-          ["i3", "Correos y calificaciones de estudiantes pegados en el chat", "riesgo", "<strong>Privacidad:</strong> exponer datos personales es riesgo crítico."]
+          ["i1", "Cita 'López et al. (2022)' sin DOI ni índice", "dudosa", "Veracidad: sin respaldo es referencia dudosa."],
+          ["i2", "Normativa oficial vigente sobre consentimiento informado", "verificable", "Contraste: verificable en fuente institucional."],
+          ["i3", "Correos y calificaciones de alumnos pegados en el chat", "riesgo", "Privacidad: exponer datos personales es riesgo crítico."]
         ];
         main.innerHTML = `
-          <h2>5. Reto 3A · Clasificador de fuentes</h2>
+          <h2>Reto 3A · Clasificador de fuentes</h2>
           ${items.map(([id, label, ans, fb]) => {
             const val = state.itemClasses[id];
             const ok = val === ans;
             return `
-              <div class="card c-yellow" style="margin-bottom:10px">
+              <div class="card c-yellow" style="margin-bottom:8px">
                 <strong>${label}</strong>
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
                   ${[["verificable","Verificable"],["dudosa","Cita dudosa"],["riesgo","Riesgo privacidad"]].map(([v,t]) =>
                     `<button class="mini-btn ${val===v?"btn-pri":""}" onclick="state.itemClasses['${id}']='${v}';render()">${t}</button>`
                   ).join("")}
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Concepto claro":"Reintenta"}</span><br/>${ok?fb:"Revisa si el elemento es dato personal, norma verificable o cita sin respaldo."}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"bad"}"><span class="tag">${ok?"Bien":"Reintenta"}</span> ${ok?fb:"Revisa si es dato personal, norma verificable o cita sin respaldo."}</div>` : ""}
               </div>`;
           }).join("")}`;
-      } else if (s === 5) {
+      } else if (s === 4) {
         const rows = [
-          ["c1", "Estadística sin fuente primaria", "Veracidad", "Sin fuente primaria no se puede validar."],
-          ["c2", "Cédulas o nombres de alumnos en el prompt", "Privacidad", "Requiere anonimización y protección de datos."],
-          ["c3", "Ejemplo que asume un solo perfil cultural", "Sesgos", "Evidencia sesgo de representación."]
+          ["c1", "Estadística sin fuente primaria", "Veracidad", "Requiere contrastar origen documental."],
+          ["c2", "Cédulas o nombres de estudiantes en el prompt", "Privacidad", "Exige anonimización y resguardo."],
+          ["c3", "Ejemplo que asume un solo perfil cultural", "Sesgos", "Refleja sesgo de representación."]
         ];
         main.innerHTML = `
-          <h2>6. Reto 3B · Asociación de criterios</h2>
+          <h2>Reto 3B · Asociación de criterios</h2>
           ${rows.map(([k, txt, ans, note]) => {
             const val = state.criteriaMatches[k];
             const ok = val === ans;
             return `
-              <div class="card c-purple" style="margin-bottom:10px">
-                <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+              <div class="card c-purple" style="margin-bottom:8px">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
                   <strong>${txt}</strong>
-                  <select style="max-width:200px" onchange="state.criteriaMatches['${k}']=this.value;render()">
+                  <select style="max-width:185px" onchange="state.criteriaMatches['${k}']=this.value;render()">
                     <option value="">Elige criterio...</option>
-                    ${["Veracidad","Privacidad","Sesgos","Trazabilidad"].map(o => `<option ${val===o?"selected":""}>${o}</option>`).join("")}
+                    ${["Veracidad","Privacidad","Sesgos"].map(o => `<option ${val===o?"selected":""}>${o}</option>`).join("")}
                   </select>
                 </div>
-                ${val ? `<div class="feedback ${ok?"ok":"warn"}"><span class="tag">${ok?"Alineado":"Reintenta"}</span><br/>${note}</div>` : ""}
+                ${val ? `<div class="feedback ${ok?"ok":"warn"}"><span class="tag">${ok?"Alineado":"Reintenta"}</span> ${note}</div>` : ""}
               </div>`;
           }).join("")}`;
-      } else if (s === 6) {
-        const pOpts = [
-          ["a", "Genera 10 citas más y haz el texto más largo.", "bad", "Aumenta la probabilidad de alucinaciones."],
-          ["b", "Usa solo las fuentes verificadas; si falta respaldo, marca [SIN FUENTE] y omite datos personales.", "ok", "Acota el contexto, protege privacidad y exige trazabilidad."],
-          ["c", "Copia la guía de otro curso sin revisar.", "warn", "Omite auditoría de contexto y sesgos."]
-        ];
-        const chosen = pOpts.find(o => o.id === state.promptChoice);
-        main.innerHTML = `
-          <h2>7. Reto 3C · Decisión y reformulación</h2>
-          ${pOpts.map(([id, txt]) => `<button class="choice ${state.promptChoice===id?"selected":""}" onclick="state.promptChoice='${id}';render()">${txt}</button>`).join("")}
-          <div class="grid">
-            <div class="card c-blue">
-              <label class="meta">Tu borrador de prompt corregido (interactivo)</label>
-              <textarea rows="3" oninput="state.promptDraft=this.value" placeholder="Escribe cómo acotarías la instrucción...">${state.promptDraft}</textarea>
-            </div>
-            <div class="card c-green">
-              <label class="meta">Justificación de la decisión</label>
-              <textarea rows="3" oninput="state.justification=this.value" placeholder="Explica el criterio aplicado...">${state.justification}</textarea>
-            </div>
-          </div>
-          ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.id==="b"?"Cierre listo":"Reintenta"}</span><br/>${chosen.fb}</div>` : ""}`;
       } else {
-        const code = missionCode();
+        const score = calcScore();
+        const msg = score >= 85
+          ? "Excelente criterio: identificaste alucinaciones, respetaste el orden de auditoría y clasificaste riesgos de privacidad y sesgos con rigor."
+          : "Buen avance: ya completaste la misión. Revisa los retos con menor puntaje para reforzar el contraste de fuentes y la protección de datos.";
         main.innerHTML = `
-          <h2>8. Reporte de misión</h2>
-          <p>Equipo: <strong>${state.team || "Sin registrar"}</strong> · Puntaje: <strong>${calcScore()} / 100</strong></p>
-          <div class="code-box">${code}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-            <button class="mini-btn btn-pri" onclick="navigator.clipboard?.writeText('${code}')">Copiar código</button>
-            <button class="mini-btn btn-purple" onclick="toggleFicha()">Ver ficha de retos</button>
+          <h2>Resultado final</h2>
+          <p>Estudiante: <strong>${state.studentName || "Participante"}</strong></p>
+          <div class="score-box">
+            <div class="meta">PUNTUACIÓN OBTENIDA</div>
+            <div class="score-num">${score} / 100</div>
           </div>
-          <div class="card c-green">
-            <h3>Verificación final del estudiante</h3>
-            ${["Audité las citas antes de aceptar el texto.", "Clasifiqué riesgos de privacidad y sesgos.", "Documenté una reformulación con límites."].map((lbl, i) =>
-              `<label style="display:block;margin-bottom:6px;cursor:pointer"><input type="checkbox" ${state.checklist[i]?"checked":""} onchange="state.checklist[${i}]=this.checked" style="width:auto;margin-right:6px"/>${lbl}</label>`
-            ).join("")}
+          <div class="feedback ok">
+            <span class="tag">Retroalimentación</span><br/>
+            ${msg}
           </div>`;
       }
     }
@@ -537,13 +497,11 @@
     }
     document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
     document.getElementById("nextBtn").onclick = () => {
-      if (state.screen < 7 && isUnlocked(state.screen + 1)) state.screen++;
-      else if (state.screen === 7) {
+      if (state.screen < 5 && isUnlocked(state.screen + 1)) state.screen++;
+      else if (state.screen === 5) {
         state.screen = 0; state.riskChoice = null; state.pipelineChecked = false;
         state.hintShown = false; state.itemClasses = {};
         state.criteriaMatches = { c1: "", c2: "", c3: "" };
-        state.promptChoice = null; state.promptDraft = ""; state.justification = "";
-        state.checklist = [false, false, false];
       }
       render();
     };
