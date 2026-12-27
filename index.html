@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IA con criterio — Centro de Control</title>
+  <title>IA con criterio — Evaluación Gamificada & Taller Genially</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #0b1120;
       --panel: #111827;
       --card: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #a78bfa;
       --ok: #22c55e;
       --warn: #f59e0b;
       --bad: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
     }
     * { box-sizing: border-box; }
     body {
@@ -26,30 +27,51 @@
       padding: 16px;
     }
     .app {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     header {
-      padding: 16px 20px;
+      padding: 16px 22px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.85);
     }
-    .title { font-weight: 700; font-size: 18px; }
+    .title { font-weight: 800; font-size: 18px; letter-spacing: 0.2px; }
     .meta { color: var(--muted); font-size: 13px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .toggle-btn {
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .stepper {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       gap: 6px;
-      padding: 12px 20px;
-      background: rgba(15, 23, 42, 0.6);
+      padding: 12px 22px;
+      background: rgba(15, 23, 42, 0.65);
       border-bottom: 1px solid var(--border);
     }
     .step-btn {
@@ -57,25 +79,35 @@
       background: var(--card);
       color: var(--muted);
       border-radius: 8px;
-      padding: 6px 4px;
+      padding: 7px 4px;
       font-size: 12px;
       cursor: pointer;
+      transition: 0.15s ease;
     }
     .step-btn.active {
-      color: #0b1220;
+      color: #06101d;
       background: var(--accent);
       border-color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
     }
-    main { padding: 22px; min-height: 360px; }
+    .step-btn.done {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+    }
+    .step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    main { padding: 24px; min-height: 410px; }
     h2 { margin: 0 0 8px; font-size: 22px; }
-    p { color: var(--muted); line-height: 1.5; margin: 0 0 14px; }
-    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    h3 { margin: 0 0 6px; font-size: 16px; }
+    p { color: var(--muted); line-height: 1.55; margin: 0 0 14px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 15px;
     }
     .choice {
       width: 100%;
@@ -87,22 +119,37 @@
       padding: 12px 14px;
       cursor: pointer;
       margin-bottom: 8px;
+      transition: 0.15s ease;
     }
+    .choice:hover { border-color: var(--accent); }
     .choice.selected { border-color: var(--accent); outline: 2px solid rgba(56, 189, 248, 0.35); }
     .feedback {
       margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.85);
       font-size: 14px;
+      line-height: 1.5;
     }
-    .ok { border-color: rgba(34, 197, 94, 0.6); color: #bbf7d0; }
-    .warn { border-color: rgba(245, 158, 11, 0.6); color: #fde68a; }
-    .bad { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    .feedback strong.tag {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .ok { border-color: rgba(34, 197, 94, 0.65); color: #dcfce7; }
+    .ok .tag { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .warn { border-color: rgba(245, 158, 11, 0.65); color: #fef3c7; }
+    .warn .tag { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .bad { border-color: rgba(239, 68, 68, 0.65); color: #fee2e2; }
+    .bad .tag { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     input, select, textarea {
       width: 100%;
-      background: #0b1220;
+      background: #090f1d;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -117,7 +164,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       margin-bottom: 8px;
     }
     .mini-btn, .nav-btn {
@@ -125,28 +172,41 @@
       border-radius: 10px;
       padding: 9px 14px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .mini-btn { background: #0b1220; color: var(--text); padding: 6px 10px; }
+    .mini-btn { background: #090f1d; color: var(--text); padding: 6px 11px; font-size: 12px; }
+    .btn-sec { background: var(--card); color: var(--text); }
+    .btn-pri { background: var(--accent); color: #06101d; border-color: var(--accent); }
+    .btn-pri:disabled { opacity: 0.45; cursor: not-allowed; }
     footer {
-      padding: 14px 20px;
+      padding: 14px 22px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      background: rgba(15, 23, 42, 0.7);
     }
-    .btn-sec { background: var(--card); color: var(--text); }
-    .btn-pri { background: var(--accent); color: #081220; border-color: var(--accent); }
     .code-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 18px;
-      background: #0b1220;
+      background: #090f1d;
       border: 1px dashed var(--accent);
-      padding: 12px;
+      padding: 14px;
       border-radius: 10px;
       text-align: center;
-      margin: 10px 0;
+      margin: 12px 0;
+    }
+    .taller-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .taller-box ol { margin: 8px 0 14px 20px; color: var(--muted); line-height: 1.6; }
+    .word-count { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    @media (max-width: 680px) {
+      .stepper { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
@@ -155,9 +215,16 @@
     <header>
       <div>
         <div class="title">IA con criterio</div>
-        <div class="meta">Caso transversal: material docente con referencias inexistentes · 30 min</div>
+        <div class="meta">Evaluación gamificada interactiva · Caso: material docente con referencias inexistentes</div>
       </div>
-      <div class="meta" id="scoreBadge">Puntaje: 0 / 100</div>
+      <div class="header-actions">
+        <span class="pill" id="scoreBadge">Puntaje: 0 / 100</span>
+        <button class="toggle-btn" id="toggleTallerBtn" onclick="toggleTaller()">Guía del Taller (Moodle)</button>
+        <label class="pill" style="cursor:pointer">
+          <input type="checkbox" id="docenteMode" onchange="state.docenteUnlock = this.checked; render();" style="width:auto;margin-right:6px" />
+          Revisión docente
+        </label>
+      </div>
     </header>
     <nav class="stepper" id="stepper"></nav>
     <main id="screen"></main>
@@ -171,6 +238,8 @@
   <script>
     const state = {
       screen: 0,
+      showTaller: false,
+      docenteUnlock: false,
       team: "",
       riskChoice: null,
       pipeline: [
@@ -179,16 +248,20 @@
         "Reformular el prompt con límites y contexto",
         "Publicar y documentar la justificación docente"
       ],
+      pipelineChecked: false,
       hintShown: false,
       itemClasses: {},
       criteriaMatches: { c1: "", c2: "", c3: "" },
       promptChoice: null,
-      justification: ""
+      justification: "",
+      geniallyUrl: "",
+      ficha:
+        "Objetivo–mecánica: evaluar la auditoría crítica de IA generativa en 3 retos secuenciales dentro de un centro de control. Retroalimentación: cada error activa una ficha conceptual (alucinaciones/veracidad, sesgos, privacidad o trazabilidad) que explica la falla y orienta el reintento. Evidencia: código de misión de Moodle, captura del reporte y justificación de la reformulación."
     };
 
     const screens = [
       "Acceso", "Briefing", "Reto 1 · Radar", "Reto 2 · Tubería",
-      "Reto 3A · Fuentes", "Reto 3B · Criterios", "Reto 3C · Decisión", "Reporte Moodle"
+      "Reto 3A · Fuentes", "Reto 3B · Criterios", "Reto 3C · Decisión", "Cierre Moodle"
     ];
 
     const correctPipeline = [
@@ -198,16 +271,28 @@
       "Publicar y documentar la justificación docente"
     ];
 
+    function isUnlocked(idx) {
+      if (state.docenteUnlock || idx <= 1) return true;
+      if (idx === 2) return state.team.trim().length >= 2;
+      if (idx === 3) return state.riskChoice === "veracidad";
+      if (idx === 4) return state.pipelineChecked && JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
+      if (idx === 5) return state.itemClasses.i1 === "dudosa" && state.itemClasses.i2 === "verificable" && state.itemClasses.i3 === "riesgo";
+      if (idx === 6) return state.criteriaMatches.c1 === "Veracidad" && state.criteriaMatches.c2 === "Privacidad" && state.criteriaMatches.c3 === "Sesgos";
+      if (idx === 7) return state.promptChoice === "b";
+      return false;
+    }
+
     function calcScore() {
       let s = 0;
       if (state.riskChoice === "veracidad") s += 20;
       if (JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline)) s += 25;
-      const clsAns = { i1: "dudosa", i2: "verificable", i3: "riesgo" };
-      Object.keys(clsAns).forEach(k => { if (state.itemClasses[k] === clsAns[k]) s += 10; });
+      if (state.itemClasses.i1 === "dudosa") s += 10;
+      if (state.itemClasses.i2 === "verificable") s += 10;
+      if (state.itemClasses.i3 === "riesgo") s += 10;
       if (state.criteriaMatches.c1 === "Veracidad") s += 5;
       if (state.criteriaMatches.c2 === "Privacidad") s += 5;
       if (state.criteriaMatches.c3 === "Sesgos") s += 5;
-      if (state.promptChoice === "b") s += 15;
+      if (state.promptChoice === "b") s += 10;
       return Math.min(100, s);
     }
 
@@ -217,11 +302,23 @@
       return `IAC-${teamPart}-${score}PTS`;
     }
 
+    function countWords(txt) {
+      const clean = txt.trim();
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
+    function toggleTaller() {
+      state.showTaller = !state.showTaller;
+      render();
+    }
+
     function renderStepper() {
       const el = document.getElementById("stepper");
-      el.innerHTML = screens.map((label, i) =>
-        `<button class="step-btn ${i === state.screen ? "active" : ""}" onclick="go(${i})">${i + 1}</button>`
-      ).join("");
+      el.innerHTML = screens.map((label, i) => {
+        const unlocked = isUnlocked(i);
+        const done = unlocked && i < state.screen;
+        return `<button class="step-btn ${i === state.screen ? "active" : ""} ${done ? "done" : ""}" ${unlocked ? "" : "disabled"} onclick="go(${i})" title="${label}">${i + 1}</button>`;
+      }).join("");
     }
 
     function movePipeline(idx, dir) {
@@ -230,52 +327,114 @@
       const copy = [...state.pipeline];
       [copy[idx], copy[target]] = [copy[target], copy[idx]];
       state.pipeline = copy;
+      state.pipelineChecked = false;
       render();
+    }
+
+    function renderTallerView(main) {
+      const words = countWords(state.ficha);
+      const code = missionCode();
+      main.innerHTML = `
+        <div class="taller-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2>Taller de Gamificación en Genially (Evaluación Interactiva)</h2>
+            <button class="mini-btn btn-pri" onclick="toggleTaller()">Volver a la misión</button>
+          </div>
+          <p><strong>Propósito de aprendizaje:</strong> transformar una evaluación tradicional en una experiencia lúdica con rigor formativo, evaluando comprensión real y no solo memoria. En este prototipo se aplica a <em>IA con criterio</em>; si tu microsecuencia es de Big Data (5 Vs, pipeline y clasificación de fuentes), adapta los retos manteniendo las fichas técnicas y el cierre verificable.</p>
+          <ol>
+            <li><strong>Base de la microsecuencia:</strong> objetivo, momentos (inicio, desarrollo, cierre) y competencia.</li>
+            <li><strong>Mecánica y estructura:</strong> 5 a 7 pantallas (aquí 8 con cierre verificable) y navegación controlada para evitar saltos accidentales.</li>
+            <li><strong>Retos con retroalimentación real:</strong> diagnóstico/concepto, secuenciación/aplicación y decisión/caso con reintentos guiados.</li>
+            <li><strong>Cierre verificable:</strong> resumen de avance, retroalimentación y código de misión (<code>${code}</code>).</li>
+            <li><strong>Entrega en Moodle:</strong> enlace público/embed, captura o código de cierre y ficha breve (máx. 200 palabras).</li>
+          </ol>
+          <div class="grid">
+            <div class="card">
+              <label class="meta">Enlace público o código embebido de Genially</label>
+              <input value="${state.geniallyUrl}" oninput="state.geniallyUrl=this.value" placeholder="https://view.genially.com/..." />
+              <div class="code-box" style="font-size:14px">Código actual: ${code} · Puntaje: ${calcScore()}/100</div>
+            </div>
+            <div class="card">
+              <label class="meta">Ficha breve (máx. 200 palabras)</label>
+              <textarea rows="5" oninput="state.ficha=this.value;render()">${state.ficha}</textarea>
+              <div class="word-count ${words > 200 ? "bad" : ""}">Palabras: ${words} / 200 ${words > 200 ? "(reduce el texto)" : ""}</div>
+            </div>
+          </div>
+        </div>`;
     }
 
     function render() {
       renderStepper();
-      const s = state.screen;
       const main = document.getElementById("screen");
-      document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 8 · ${screens[s]}`;
+      const s = state.screen;
       document.getElementById("scoreBadge").textContent = `Puntaje: ${calcScore()} / 100`;
+
+      if (state.showTaller) {
+        document.getElementById("progressText").textContent = "Guía del Taller · Entrega Moodle";
+        document.getElementById("prevBtn").disabled = true;
+        document.getElementById("nextBtn").disabled = true;
+        renderTallerView(main);
+        return;
+      }
+
+      document.getElementById("progressText").textContent = `Pantalla ${s + 1} de 8 · ${screens[s]}`;
       document.getElementById("prevBtn").disabled = s === 0;
-      document.getElementById("nextBtn").textContent = s === 7 ? "Reiniciar" : "Siguiente";
+      const canNext = s < 7 ? isUnlocked(s + 1) : true;
+      document.getElementById("nextBtn").disabled = !canNext;
+      document.getElementById("nextBtn").textContent = s === 7 ? "Reiniciar misión" : "Siguiente";
 
       if (s === 0) {
         main.innerHTML = `
           <h2>1. Acceso al Centro de Control</h2>
-          <p>Un docente preparó una guía con IA generativa que incluye citas bibliográficas inexistentes. Auditen el borrador en 3 retos.</p>
+          <p>Caso transversal: un docente preparó una guía con IA generativa que incluye referencias inexistentes. Completa cada reto en orden para desbloquear el cierre verificable.</p>
           <div class="card">
-            <label class="meta">Nombre del equipo o estudiante</label>
-            <input id="teamInput" value="${state.team}" placeholder="Ej. Equipo Alfa" oninput="state.team = this.value" />
+            <label class="meta">Nombre del equipo o estudiante (mín. 2 caracteres para iniciar)</label>
+            <input value="${state.team}" placeholder="Ej. Equipo Alfa" oninput="state.team=this.value;render()" />
           </div>`;
       } else if (s === 1) {
         main.innerHTML = `
           <h2>2. Briefing de Criterio</h2>
-          <p>Circuito: motivación → comprensión → aplicación → retroalimentación.</p>
+          <p>Circuito educativo: motivación → comprensión → aplicación → retroalimentación.</p>
           <div class="grid">
-            <div class="card"><strong>Veracidad</strong><p>Contrastar datos y referencias antes de publicar.</p></div>
-            <div class="card"><strong>Sesgos</strong><p>Revisar exclusiones o generalizaciones indebidas.</p></div>
-            <div class="card"><strong>Privacidad</strong><p>Evitar datos personales o sensibles en prompts.</p></div>
+            <div class="card"><h3>Veracidad y Alucinaciones</h3><p>Los LLM pueden fabricar citas o datos plausibles sin respaldo real; exige contraste documental.</p></div>
+            <div class="card"><h3>Sesgos</h3><p>Omisiones o patrones históricos pueden sesgar ejemplos y evaluaciones.</p></div>
+            <div class="card"><h3>Privacidad y Trazabilidad</h3><p>Protege datos personales y documenta límites del prompt y fuentes verificadas.</p></div>
           </div>`;
       } else if (s === 2) {
         const opts = [
-          { id: "veracidad", txt: "Priorizar Veracidad: auditar referencias inventadas antes de usar el material.", cls: "ok", fb: "Correcto: una cita inexistente compromete el rigor académico de inmediato." },
-          { id: "estilo", txt: "Priorizar Estética: cambiar formato y tono sin revisar fuentes.", cls: "warn", fb: "Parcial: el formato no corrige alucinaciones ni errores de autoría." },
-          { id: "rapidez", txt: "Priorizar Velocidad: subir el borrador tal como salió del modelo.", cls: "bad", fb: "Riesgo alto: publicar sin verificar propaga desinformación." }
+          {
+            id: "veracidad",
+            txt: "Priorizar Veracidad: auditar las referencias inexistentes antes de usar el material.",
+            cls: "ok",
+            tag: "Criterio validado",
+            fb: "<strong>Concepto (Alucinaciones / Veracidad):</strong> una cita inventada invalida el rigor académico de inmediato. Revisa siempre DOI, repositorio o catálogo antes de avanzar."
+          },
+          {
+            id: "estilo",
+            txt: "Priorizar Estética: cambiar formato, colores y tono sin revisar fuentes.",
+            cls: "warn",
+            tag: "Reintenta · Ficha técnica",
+            fb: "<strong>Por qué falla:</strong> el diseño visual no corrige la <em>veracidad</em> ni elimina citas inexistentes. <strong>Reintento:</strong> prioriza la auditoría de fuentes."
+          },
+          {
+            id: "rapidez",
+            txt: "Priorizar Velocidad: publicar el borrador tal como salió del modelo.",
+            cls: "bad",
+            tag: "Riesgo alto · Reintenta",
+            fb: "<strong>Por qué falla:</strong> priorizar la <em>velocidad</em> sobre el control propaga desinformación y daña la confianza docente. <strong>Reintento:</strong> selecciona Veracidad para desbloquear el Reto 2."
+          }
         ];
         const chosen = opts.find(o => o.id === state.riskChoice);
         main.innerHTML = `
           <h2>3. Reto 1 · Radar (Inicio · 5 min)</h2>
           <p>El borrador cita un artículo de 2021 que no aparece en ningún índice. ¿Qué dimensión priorizas?</p>
           ${opts.map(o => `<button class="choice ${state.riskChoice === o.id ? "selected" : ""}" onclick="state.riskChoice='${o.id}';render()">${o.txt}</button>`).join("")}
-          ${chosen ? `<div class="feedback ${chosen.cls}">${chosen.fb}</div>` : ""}`;
+          ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.tag}</span><br/>${chosen.fb}</div>` : ""}`;
       } else if (s === 3) {
         const ok = JSON.stringify(state.pipeline) === JSON.stringify(correctPipeline);
         main.innerHTML = `
           <h2>4. Reto 2 · Tubería (Desarrollo · 10 min)</h2>
-          <p>Ordena los pasos de revisión antes de entregar la evidencia.</p>
+          <p>Ordena el flujo de auditoría y presiona <strong>Validar secuencia</strong> para desbloquear el Reto 3.</p>
           ${state.pipeline.map((step, i) => `
             <div class="pipe-row">
               <span><strong>${i + 1}.</strong> ${step}</span>
@@ -284,74 +443,109 @@
                 <button class="mini-btn" onclick="movePipeline(${i}, 1)">↓</button>
               </div>
             </div>`).join("")}
-          <button class="mini-btn" onclick="state.hintShown = true; render()">Ver pista técnica</button>
-          ${state.hintShown ? `<div class="feedback warn">Pista: primero detecta la alerta, luego contrasta fuentes, después reformula el prompt y al final documenta.</div>` : ""}
-          <div class="feedback ${ok ? "ok" : "warn"}">${ok ? "Secuencia validada (+25 pts)." : "Aún puedes ajustar el orden de las etapas."}</div>`;
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button class="mini-btn btn-pri" onclick="state.pipelineChecked=true;render()">Validar secuencia</button>
+            <button class="mini-btn" onclick="state.hintShown=true;render()">Ver pista técnica</button>
+          </div>
+          ${state.hintShown ? `<div class="feedback warn"><span class="tag">Pista de trazabilidad</span><br/>Primero detecta la señal de alerta, luego contrasta fuentes reales, después acota el prompt y al final documenta la decisión.</div>` : ""}
+          ${state.pipelineChecked ? `<div class="feedback ${ok ? "ok" : "bad"}"><span class="tag">${ok ? "Flujo correcto" : "Reintenta el orden"}</span><br/>${ok ? "<strong>Concepto (Trazabilidad del pipeline):</strong> separar detección, verificación, reformulación y registro evita publicar errores no auditados." : "<strong>Por qué falla:</strong> reformular o publicar antes de detectar y verificar perpetúa alucinaciones. Ajusta las filas y vuelve a validar."}</div>` : ""}`;
       } else if (s === 4) {
         const items = [
-          ["i1", "Cita 'López et al. (2022), Rev. Andina de IA' sin DOI ni registro"],
-          ["i2", "Definición oficial de consentimiento informado en normatividad vigente"],
-          ["i3", "Lista de correos y calificaciones de estudiantes pegada en el chat"]
+          ["i1", "Cita 'López et al. (2022), Rev. Andina de IA' sin DOI ni registro", "dudosa", "<strong>Concepto (Alucinación / Veracidad):</strong> sin identificador ni registro verificable, debe tratarse como referencia dudosa hasta comprobarla."],
+          ["i2", "Definición oficial de consentimiento informado en normatividad vigente", "verificable", "<strong>Concepto (Contraste documental):</strong> es contrastable en fuentes normativas oficiales."],
+          ["i3", "Lista de correos y calificaciones de estudiantes pegada en el chat", "riesgo", "<strong>Concepto (Privacidad y gobernanza):</strong> exponer datos personales en prompts externos vulnera privacidad y protección de datos."]
         ];
         main.innerHTML = `
           <h2>5. Reto 3A · Clasificador de Fuentes</h2>
-          ${items.map(([id, label]) => `
-            <div class="card" style="margin-bottom:10px">
-              <div><strong>${label}</strong></div>
-              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-                ${["verificable", "dudosa", "riesgo"].map(v =>
-                  `<button class="mini-btn ${state.itemClasses[id] === v ? "btn-pri" : ""}" onclick="state.itemClasses['${id}']='${v}';render()">${v}</button>`
-                ).join("")}
-              </div>
-            </div>`).join("")}`;
+          <p>Clasifica los 3 elementos para desbloquear la Auditoría de Criterios.</p>
+          ${items.map(([id, label, ans, fbOk]) => {
+            const val = state.itemClasses[id];
+            const isRight = val === ans;
+            return `
+              <div class="card" style="margin-bottom:10px">
+                <div><strong>${label}</strong></div>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                  ${[["verificable","Verificable"],["dudosa","Referencia dudosa"],["riesgo","Riesgo de privacidad"]].map(([v, t]) =>
+                    `<button class="mini-btn ${val === v ? "btn-pri" : ""}" onclick="state.itemClasses['${id}']='${v}';render()">${t}</button>`
+                  ).join("")}
+                </div>
+                ${val ? `<div class="feedback ${isRight ? "ok" : "bad"}"><span class="tag">${isRight ? "Retroalimentación" : "Reintenta"}</span><br/>${isRight ? fbOk : "<strong>Por qué falla:</strong> esa etiqueta no corresponde al nivel de riesgo del elemento. Revisa si es dato personal, norma verificable o cita sin respaldo."}</div>` : ""}
+              </div>`;
+          }).join("")}`;
       } else if (s === 5) {
         const rows = [
-          ["c1", "Afirmación con estadística sin fuente primaria"],
-          ["c2", "Inclusión de cédulas o nombres de alumnos en la consulta"],
-          ["c3", "Ejemplo que asume un solo perfil cultural como norma"]
+          ["c1", "Afirmación con estadística sin fuente primaria", "Veracidad", "Sin fuente primaria no hay veracidad comprobable."],
+          ["c2", "Inclusión de cédulas o nombres de alumnos en la consulta", "Privacidad", "Los identificadores personales exigen anonimización y privacidad."],
+          ["c3", "Ejemplo que asume un solo perfil cultural como norma", "Sesgos", "La homogeneización refleja sesgo de representación."]
         ];
         main.innerHTML = `
           <h2>6. Reto 3B · Auditoría de Criterios</h2>
-          ${rows.map(([k, txt]) => `
-            <div class="pipe-row">
-              <span>${txt}</span>
-              <select style="max-width:210px" onchange="state.criteriaMatches['${k}']=this.value;render()">
-                <option value="">Selecciona...</option>
-                ${["Veracidad", "Privacidad", "Sesgos", "Trazabilidad"].map(opt =>
-                  `<option ${state.criteriaMatches[k] === opt ? "selected" : ""}>${opt}</option>`
-                ).join("")}
-              </select>
-            </div>`).join("")}`;
+          ${rows.map(([k, txt, ans, note]) => {
+            const val = state.criteriaMatches[k];
+            const ok = val === ans;
+            return `
+              <div class="card" style="margin-bottom:10px">
+                <div class="pipe-row" style="margin:0;background:transparent;border:0;padding:0">
+                  <span>${txt}</span>
+                  <select style="max-width:210px" onchange="state.criteriaMatches['${k}']=this.value;render()">
+                    <option value="">Selecciona...</option>
+                    ${["Veracidad", "Privacidad", "Sesgos", "Trazabilidad"].map(opt =>
+                      `<option ${val === opt ? "selected" : ""}>${opt}</option>`
+                    ).join("")}
+                  </select>
+                </div>
+                ${val ? `<div class="feedback ${ok ? "ok" : "warn"}"><span class="tag">${ok ? "Concepto alineado" : "Reintenta"}</span><br/>${ok ? note : `<strong>Por qué falla:</strong> revisa la definición de ${val}. Pista: ${note}`}</div>` : ""}
+              </div>`;
+          }).join("")}`;
       } else if (s === 6) {
         const pOpts = [
-          ["a", "Genera 10 citas más sobre el tema y hazlo más largo."],
-          ["b", "Redacta el borrador usando solo las fuentes adjuntas; si falta respaldo, marca [SIN FUENTE] y no incluyas datos personales."],
-          ["c", "Copia el texto de otro curso sin revisar cambios."]
+          ["a", "Genera 10 citas más sobre el tema y hazlo más largo.", "bad", "<strong>Por qué falla:</strong> pedir más citas sin restricción multiplica la probabilidad de alucinaciones."],
+          ["b", "Redacta el borrador usando solo las fuentes verificadas adjuntas; si falta respaldo, marca [SIN FUENTE] y omite datos personales.", "ok", "<strong>Concepto (Ingeniería de prompts con criterio):</strong> acotar el contexto, exigir marcadores de incertidumbre y bloquear PII reduce errores y riesgos."],
+          ["c", "Copia el texto de otro curso sin revisar cambios.", "warn", "<strong>Por qué falla:</strong> reutilizar sin auditar ignora cambios de contexto, sesgos y trazabilidad."]
         ];
+        const chosen = pOpts.find(o => o.id === state.promptChoice);
         main.innerHTML = `
           <h2>7. Reto 3C · Reformulación y Decisión</h2>
           ${pOpts.map(([id, txt]) => `<button class="choice ${state.promptChoice === id ? "selected" : ""}" onclick="state.promptChoice='${id}';render()">${txt}</button>`).join("")}
           <label class="meta">Justificación breve para la evidencia</label>
           <textarea rows="3" oninput="state.justification=this.value" placeholder="Explica qué cambiaste y por qué...">${state.justification}</textarea>
-          ${state.promptChoice ? `<div class="feedback ${state.promptChoice === "b" ? "ok" : "bad"}">${state.promptChoice === "b" ? "Decisión sólida: acota fuentes, exige trazabilidad y protege privacidad." : "Esa opción no resuelve el riesgo de citas inventadas ni de gobernanza."}</div>` : ""}`;
+          ${chosen ? `<div class="feedback ${chosen.cls}"><span class="tag">${chosen.id === "b" ? "Cierre habilitado" : "Reintenta"}</span><br/>${chosen.fb}</div>` : ""}`;
       } else {
         const code = missionCode();
         main.innerHTML = `
-          <h2>8. Reporte de Misión (Moodle)</h2>
+          <h2>8. Cierre Verificable · Reporte Moodle</h2>
           <p>Equipo: <strong>${state.team || "Sin registrar"}</strong> · Puntaje: <strong>${calcScore()} / 100</strong></p>
-          <div class="code-box" id="codeOut">${code}</div>
-          <button class="mini-btn" onclick="navigator.clipboard?.writeText('${code}')">Copiar código</button>
-          <div class="feedback ok" style="margin-top:14px">Evidencia resumida: ${state.justification || "Pendiente de redactar en el Reto 3C."}</div>`;
+          <div class="code-box">${code}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="mini-btn btn-pri" onclick="navigator.clipboard?.writeText('${code}')">Copiar código de misión</button>
+            <button class="mini-btn" onclick="toggleTaller()">Abrir ficha para Moodle</button>
+          </div>
+          <div class="feedback ok" style="margin-top:14px">
+            <span class="tag">Resumen de retroalimentación</span><br/>
+            Veracidad auditada, secuencia de control validada, fuentes y criterios clasificados, y prompt acotado. Justificación registrada: <em>${state.justification || "Pendiente de redactar en el Reto 3C."}</em>
+          </div>`;
       }
     }
 
-    function go(i) { state.screen = i; render(); }
-    document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
+    function go(i) {
+      if (isUnlocked(i)) {
+        state.showTaller = false;
+        state.screen = i;
+        render();
+      }
+    }
+
+    document.getElementById("prevBtn").onclick = () => {
+      if (state.screen > 0) { state.screen--; render(); }
+    };
     document.getElementById("nextBtn").onclick = () => {
-      if (state.screen < 7) state.screen++;
-      else {
-        state.screen = 0; state.riskChoice = null; state.itemClasses = {};
-        state.criteriaMatches = { c1: "", c2: "", c3: "" }; state.promptChoice = null; state.justification = "";
+      if (state.screen < 7 && isUnlocked(state.screen + 1)) {
+        state.screen++;
+      } else if (state.screen === 7) {
+        state.screen = 0; state.riskChoice = null; state.pipelineChecked = false;
+        state.hintShown = false; state.itemClasses = {};
+        state.criteriaMatches = { c1: "", c2: "", c3: "" };
+        state.promptChoice = null; state.justification = "";
       }
       render();
     };
