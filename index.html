@@ -448,7 +448,7 @@
       render();
     }
 
-    function resetActivity(goToLanding = false) {
+    function resetActivity(goToLanding = true) {
       state.landing = goToLanding;
       state.screen = 0;
       state.showFicha = false;
@@ -934,7 +934,7 @@
     document.getElementById("prevBtn").onclick = () => { if (state.screen > 0) { state.screen--; render(); } };
     document.getElementById("nextBtn").onclick = () => {
       if (state.screen < 5 && isUnlocked(state.screen + 1)) state.screen++;
-      else if (state.screen === 5) resetActivity(false);
+      else if (state.screen === 5) resetActivity(true);
       render();
     };
     render();
